@@ -137,7 +137,7 @@ export function createSafetyMonitor({ zone = DEFAULT_ZONE } = {}) {
 
     hazardLatched = true;
     lastHazardAlertAt = time;
-    return { type: 'hazard', title: 'Possible obstruction', detail: `Detected ${contact.label} in the marked zone.` };
+    return { type: 'hazard', title: 'Possible obstruction', detail: `Detected ${contact.label} in the detection area.` };
   }
 
   function checkFall(landmarks, time, aspectRatio) {

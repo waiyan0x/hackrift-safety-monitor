@@ -33,12 +33,12 @@ let sourceMode = 'camera';
 let hasVideoComparison = false;
 let speakerEnabled = false;
 const alertRecords = [];
-const redrawImageTest = initializeImageTest(() => zone);
+const updateImageResult = initializeImageTest(() => zone);
 
 function renderOverlay() {
   const width = video.hidden ? referenceImage.naturalWidth : video.videoWidth;
   const height = video.hidden ? referenceImage.naturalHeight : video.videoHeight;
-  drawOverlay(canvas, zone, lastFrame, width || 1600, height || 900);
+  drawOverlay(canvas, lastFrame, width || 1600, height || 900);
 }
 
 function renderZoneInputs() {
@@ -57,8 +57,7 @@ function updateZone(nextZone) {
   zone = nextZone;
   detection = createSafetyMonitor({ zone });
   renderZoneInputs();
-  renderOverlay();
-  redrawImageTest();
+  updateImageResult();
 }
 
 function setStatus(phase, label, explanation = '') {

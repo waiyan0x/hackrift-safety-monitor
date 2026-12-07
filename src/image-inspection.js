@@ -1,5 +1,5 @@
 import { inspectFrame } from './detection.js';
-import { drawPose, drawWalkwayZone } from './overlay.js';
+import { drawPose } from './overlay.js';
 
 const MAX_IMAGE_EDGE = 1280;
 const postureMessages = {
@@ -64,32 +64,26 @@ export function initializeImageTest(getZone) {
   const objectList = element('objects');
   let imageEngine;
   let request = 0;
-  let lastTest = null;
+  let lastFrame = null;
 
   function showStatus(message) {
     status.textContent = message;
     status.hidden = !message;
   }
 
-  function redrawResult() {
-    if (!lastTest) return;
-    const { image, frame } = lastTest;
-    const zone = getZone();
-    context.drawImage(image, 0, 0, preview.width, preview.height);
-    drawWalkwayZone(context, zone);
-    drawPose(context, frame.pose);
-    drawObjects(context, frame.objects);
-    const result = inspectFrame(frame, zone, preview.width / preview.height);
+  function updateResult() {
+    if (!lastFrame) return;
+    const result = inspectFrame(lastFrame, getZone(), preview.width / preview.height);
     element('walkway').textContent = result.obstruction
-      ? `Possible obstruction in the zone: ${result.obstruction}.`
-      : 'No recognised obstruction in the zone.';
+      ? `Possible obstruction: ${result.obstruction}.`
+      : 'No recognised obstruction in the detection area.';
     element('posture').textContent = postureMessages[result.posture];
   }
 
   async function testImage(file) {
     if (!file) return;
     const current = ++request;
-    lastTest = null;
+    lastFrame = null;
     preview.hidden = true;
     prompt.hidden = false;
     results.hidden = true;
@@ -123,8 +117,10 @@ export function initializeImageTest(getZone) {
       if (current !== request) return;
       const frame = engine.analyze(preview);
       frame.objects = frame.objects.slice(0, 8);
-      lastTest = { image, frame };
-      redrawResult();
+      lastFrame = frame;
+      drawPose(context, frame.pose);
+      drawObjects(context, frame.objects);
+      updateResult();
 
       for (const { label, score } of frame.objects) {
         const item = document.createElement('li');
@@ -170,5 +166,5 @@ export function initializeImageTest(getZone) {
     request++;
     closeEngine();
   });
-  return redrawResult;
+  return updateResult;
 }
