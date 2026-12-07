@@ -32,7 +32,7 @@ The alert log is local to the current page. This version uses a fixed camera vie
 
 ## Custom model experiments
 
-- **Falls.** V3 detected 17 of 24 falls on the additional UR Fall clips, up from 16 with V1, and reduced false alerts from 24 to 23. It detected 9 of 15 falls on expanded GMDCSA24, down from 12. The Model accuracy page compares both versions on each test set. V3 remains in offline evaluation. [Training and evaluation](ml/README.md#v3-temporal-model)
+- **Falls.** V3 detected 17 of 24 falls on the additional UR Fall clips, up from 16 with V1, and reduced false alerts from 24 to 23. It detected 9 of 15 falls on expanded GMDCSA24, down from 12. The Model accuracy page shows V3’s results for each test set. V3 remains in offline evaluation. [Training and evaluation](ml/README.md#v3-temporal-model)
 - **Traffic cones.** On 186 held-out photos, the fine-tuned detector running in Chrome found 39 of 45 labelled cones and produced 4 false detections (90.7% precision and 86.7% recall). This measures cone recognition on photos. [Hazard evaluation](ml/hazard-evaluation.md)
 
 ### Rehearse the demo

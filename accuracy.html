@@ -33,27 +33,8 @@
             <select id="fall-test-set"></select>
           </label>
         </div>
-        <p id="fall-overview" class="evaluation-note" hidden></p>
-        <div id="fall-upgrade" class="fall-upgrade">
-          <table class="fall-upgrade-table">
-            <caption class="sr-only">Fall detection before and after fine-tuning on the selected test set</caption>
-            <thead>
-              <tr>
-                <th scope="col">Metric</th>
-                <th scope="col">V1 <span>Before</span></th>
-                <th scope="col">V3 <span>After</span></th>
-                <th scope="col">Change</th>
-              </tr>
-            </thead>
-            <tbody id="fall-comparison-rows"></tbody>
-          </table>
-          <p id="fall-coverage" class="fall-coverage" hidden></p>
-        </div>
-        <details id="fall-history" class="fall-history">
-          <summary>Current rule and V2 results</summary>
-          <div id="fall-metrics" class="evaluation-grid"></div>
-        </details>
-        <p id="fall-runtime" class="evaluation-note"></p>
+        <div id="fall-metrics" class="evaluation-grid"></div>
+        <p id="fall-coverage" class="evaluation-note" hidden></p>
         <p id="fall-method" class="evaluation-note">First alerts are checked against the timing of staged falls. Performance on campus cameras is still unmeasured.</p>
       </section>
 
