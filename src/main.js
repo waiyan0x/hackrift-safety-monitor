@@ -1,5 +1,9 @@
 import './styles.css';
 import { createSafetyMonitor, DEFAULT_ZONE } from './detection.js';
+import { initializeImageTest } from './image-inspection.js';
+import { buildAlertCsv } from './alert-evidence.js';
+import { createFallComparison } from './fall-comparison.js';
+import fallModel from '../ml/fall-model.json';
 import { drawOverlay } from './overlay.js';
 
 const element = (id) => document.getElementById(id);
@@ -28,6 +32,8 @@ let visionPromise;
 let session = null;
 let speakerEnabled = false;
 let alertCount = 0;
+const alertRecords = [];
+const redrawImageTest = initializeImageTest(() => zone);
 
 function renderOverlay() {
   const width = video.hidden ? referenceImage.naturalWidth : video.videoWidth;
@@ -52,6 +58,7 @@ function updateZone(nextZone) {
   detection = createSafetyMonitor({ zone });
   renderZoneInputs();
   renderOverlay();
+  redrawImageTest();
 }
 
 function setStatus(phase, label, explanation = '') {
@@ -67,10 +74,11 @@ function changeFeedLabel(label) {
   element('feed-label').textContent = label;
 }
 
-function stopSession() {
+function stopSession(completed = false) {
   const previous = session;
   session = null;
   if (previous) {
+    if (previous.comparison) finishComparison(previous, completed);
     cancelAnimationFrame(previous.frame);
     previous.stream?.getTracks().forEach((track) => track.stop());
     if (previous.url) URL.revokeObjectURL(previous.url);
@@ -117,8 +125,9 @@ function explainInputError(error, kind) {
 
 async function startSession(kind, file) {
   stopSession();
-  const current = { kind, frame: 0, stream: null, url: null };
+  const current = { kind, frame: 0, stream: null, url: null, comparison: null };
   session = current;
+  element('fall-comparison').hidden = true;
   startCamera.hidden = true;
   stopMonitor.hidden = false;
   setStatus('loading', kind === 'camera' ? 'Opening camera' : 'Opening video');
@@ -170,6 +179,10 @@ async function startSession(kind, file) {
     if (kind === 'file') await video.play();
     if (session !== current) return;
     current.ready = true;
+    if (kind === 'file') {
+      startComparison(current);
+      element('fall-comparison').hidden = false;
+    }
     setStatus('running', 'Analysing');
     analyzeFrames(current, vision);
   } catch (error) {
@@ -194,9 +207,11 @@ function analyzeFrames(current, vision) {
       try {
         lastFrame = vision.analyze(video, timestamp);
         const eventTime = current.kind === 'file' ? lastVideoTime * 1000 : timestamp;
-        const events = detection.update(lastFrame, eventTime, video.videoWidth / video.videoHeight);
+        const aspectRatio = video.videoWidth / video.videoHeight;
+        const events = detection.update(lastFrame, eventTime, aspectRatio);
+        if (current.comparison) compareVideoFalls(current, events, lastFrame.pose, eventTime, aspectRatio);
         renderOverlay();
-        for (const event of events) recordAlert(event, current.kind);
+        for (const event of events) recordAlert(event, current.kind, eventTime);
       } catch (error) {
         console.error(error);
         stopSession();
@@ -209,6 +224,38 @@ function analyzeFrames(current, vision) {
   }
 
   current.frame = requestAnimationFrame(nextFrame);
+}
+
+function startComparison(current) {
+  current.comparison = createFallComparison(fallModel);
+  current.ruleFallAt = null;
+  current.modelFallAt = null;
+  current.scoredWindows = 0;
+  element('fall-current-rule').textContent = 'Checking video…';
+  element('fall-trained-model').textContent = 'Checking video…';
+}
+
+function compareVideoFalls(current, events, pose, timestampMs, aspectRatio) {
+  if (current.ruleFallAt === null && events.some((event) => event.type === 'fall')) {
+    current.ruleFallAt = timestampMs;
+    element('fall-current-rule').textContent = `Alert at ${(timestampMs / 1000).toFixed(2)} s`;
+  }
+
+  if (current.modelFallAt !== null) return;
+  const result = current.comparison.update({ pose, timestampMs, aspectRatio });
+  current.scoredWindows = result.scoredWindows;
+  if (result.matchTime !== null) {
+    current.modelFallAt = result.matchTime;
+    element('fall-trained-model').textContent = `Match at ${(result.matchTime / 1000).toFixed(2)} s`;
+  }
+}
+
+function finishComparison(current, completed) {
+  if (current.ruleFallAt === null) element('fall-current-rule').textContent = completed ? 'No fall alert' : 'Video test interrupted';
+  if (current.modelFallAt === null) {
+    const result = current.scoredWindows ? 'No model match' : 'Insufficient pose evidence';
+    element('fall-trained-model').textContent = completed ? result : 'Video test interrupted';
+  }
 }
 
 function appendText(parent, tagName, text, className) {
@@ -229,16 +276,28 @@ function captureSnapshot() {
   return snapshot.toDataURL('image/jpeg', 0.76);
 }
 
-function recordAlert(alert, source) {
+function recordAlert(alert, source, eventTime) {
   const item = document.createElement('li');
   item.className = 'alert-item';
   const meta = appendText(item, 'div', '', 'alert-meta');
   const tag = appendText(meta, 'span', alertTypes[alert.type], 'alert-tag');
   tag.dataset.type = alert.type;
   appendText(meta, 'span', source === 'sample' ? 'Sample' : 'Walkway A');
-  if (source === 'file') appendText(meta, 'span', 'Local video');
+  if (source === 'file') appendText(meta, 'span', `Video · ${(eventTime / 1000).toFixed(2)} s`);
   const time = new Date();
   appendText(meta, 'time', dateFormat.format(time)).dateTime = time.toISOString();
+  const record = {
+    ...alert,
+    source,
+    recordedAt: time.toISOString(),
+    location: 'Walkway A',
+    clipTimeSeconds: source === 'file' ? eventTime / 1000 : null,
+    reviewed: false,
+  };
+  if (source !== 'sample') {
+    alertRecords.push(record);
+    element('alert-export').hidden = false;
+  }
   appendText(item, 'h3', alert.title);
   appendText(item, 'p', alert.detail);
 
@@ -252,6 +311,7 @@ function recordAlert(alert, source) {
   const review = appendText(item, 'button', 'Mark reviewed', 'text-button');
   review.type = 'button';
   review.addEventListener('click', () => {
+    record.reviewed = true;
     review.textContent = 'Reviewed';
     review.disabled = true;
   });
@@ -267,6 +327,16 @@ function recordAlert(alert, source) {
   if (alert.type === 'fall' && source === 'camera' && speakerEnabled) {
     playSpeaker('fall-alert.mp3').catch(() => setSpeaker(false, 'Sound was blocked. Enable and test again.'));
   }
+}
+
+function downloadAlertEvidence() {
+  const csv = buildAlertCsv(alertRecords);
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = 'safety-monitor-alerts.csv';
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function playSpeaker(filename) {
@@ -309,15 +379,19 @@ element('sample-alerts').addEventListener('click', (event) => {
   for (const alert of sampleAlerts) recordAlert(alert, 'sample');
   event.currentTarget.disabled = true;
 });
+element('export-alerts').addEventListener('click', downloadAlertEvidence);
 startCamera.addEventListener('click', () => startSession('camera'));
-stopMonitor.addEventListener('click', stopSession);
+stopMonitor.addEventListener('click', () => stopSession());
 element('open-video').addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', () => {
   const file = fileInput.files[0];
   if (file) startSession('file', file);
   fileInput.value = '';
 });
-video.addEventListener('seeking', () => detection.reset());
+video.addEventListener('seeking', () => {
+  detection.reset();
+  if (session?.comparison) startComparison(session);
+});
 video.addEventListener('pause', () => {
   if (session?.kind === 'file' && session.ready) setStatus('idle', 'Paused');
 });
@@ -332,7 +406,7 @@ video.addEventListener('error', () => {
 });
 video.addEventListener('ended', () => {
   if (session?.kind !== 'file') return;
-  stopSession();
+  stopSession(true);
   setStatus('idle', 'Video finished');
 });
 referenceImage.addEventListener('load', renderOverlay);

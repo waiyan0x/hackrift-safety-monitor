@@ -33,14 +33,14 @@ function normalizeDetections(detections, frameWidth, frameHeight) {
   return objects;
 }
 
-export async function createVisionEngine() {
+export async function createVisionEngine(runningMode = "VIDEO") {
   const fileset = await FilesetResolver.forVisionTasks(`${assetRoot}wasm`);
   const objectDetector = await ObjectDetector.createFromOptions(fileset, {
     baseOptions: {
       delegate: "CPU",
       modelAssetPath: `${assetRoot}models/efficientdet_lite0.tflite`,
     },
-    runningMode: "VIDEO",
+    runningMode,
     scoreThreshold: 0.35,
     maxResults: 15,
   });
@@ -52,7 +52,7 @@ export async function createVisionEngine() {
         delegate: "CPU",
         modelAssetPath: `${assetRoot}models/pose_landmarker_lite.task`,
       },
-      runningMode: "VIDEO",
+      runningMode,
       numPoses: 1,
       outputSegmentationMasks: false,
     });
@@ -69,10 +69,16 @@ export async function createVisionEngine() {
   let previousTimestamp = -1;
 
   return {
-    analyze(video, timestampMs) {
-      if (closed || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
-        return { objects: [], pose: null };
+    analyze(frame, timestampMs) {
+      if (closed) return { objects: [], pose: null };
+      if (runningMode === "IMAGE") {
+        return formatResult(
+          objectDetector.detect(frame), poseLandmarker.detect(frame), frame.width, frame.height,
+        );
       }
+
+      const { videoWidth, videoHeight } = frame;
+      if (frame.readyState < 2 || !videoWidth || !videoHeight) return { objects: [], pose: null };
 
       if (!Number.isFinite(timestampMs)) {
         throw new TypeError("A finite video frame timestamp is required.");
@@ -82,12 +88,10 @@ export async function createVisionEngine() {
       const timestamp = Math.max(Math.floor(timestampMs), previousTimestamp + 1);
       previousTimestamp = timestamp;
 
-      const { detections } = objectDetector.detectForVideo(video, timestamp);
-      const { landmarks } = poseLandmarker.detectForVideo(video, timestamp);
-      return {
-        objects: normalizeDetections(detections, video.videoWidth, video.videoHeight),
-        pose: landmarks[0]?.map(({ x, y, visibility }) => ({ x, y, visibility })) ?? null,
-      };
+      return formatResult(
+        objectDetector.detectForVideo(frame, timestamp), poseLandmarker.detectForVideo(frame, timestamp),
+        videoWidth, videoHeight,
+      );
     },
 
     close() {
@@ -99,5 +103,12 @@ export async function createVisionEngine() {
         objectDetector.close();
       }
     },
+  };
+}
+
+function formatResult({ detections }, { landmarks }, width, height) {
+  return {
+    objects: normalizeDetections(detections, width, height),
+    pose: landmarks[0]?.map(({ x, y, visibility }) => ({ x, y, visibility })) ?? null,
   };
 }

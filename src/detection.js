@@ -76,6 +76,17 @@ function isUpright(pose) {
     pose.ankleY - pose.hipY >= pose.torsoRise * 0.9;
 }
 
+export function inspectFrame({ objects, pose }, zone = DEFAULT_ZONE, aspectRatio = 1) {
+  const candidate = findHazard(objects, zone, null);
+  const geometry = measurePose(pose, aspectRatio);
+  let posture = pose ? 'unclear' : 'unavailable';
+  if (geometry && isUpright(geometry)) posture = 'upright';
+  else if (geometry && geometry.torsoRun >= 0.07 &&
+      Math.abs(geometry.torsoRise) <= geometry.torsoRun * 0.8 &&
+      Math.abs(geometry.ankleY - geometry.hipY) <= 0.08) posture = 'low';
+  return { obstruction: candidate?.label ?? null, posture };
+}
+
 function isDownFrom(pose, upright) {
   // Both hip and shoulder centers must drop relative to the same upright reference.
   // A low, nearly horizontal torso close to ankle height helps suppress normal bending and sitting.

@@ -9,11 +9,27 @@ export function drawOverlay(canvas, zone, frame, width = 1600, height = 900) {
 
   const ctx = canvas.getContext('2d');
   const scale = width / 800;
+  ctx.clearRect(0, 0, width, height);
+  drawWalkwayZone(ctx, zone);
+
+  if (!frame) return;
+  ctx.lineWidth = 1.5 * scale;
+  ctx.strokeStyle = '#fff';
+  for (const object of frame.objects.slice(0, 8)) {
+    if (object.label === 'person') continue;
+    ctx.strokeRect(object.x * width, object.y * height, object.width * width, object.height * height);
+  }
+  drawPose(ctx, frame.pose);
+}
+
+export function drawWalkwayZone(ctx, zone) {
+  const { width, height } = ctx.canvas;
+  const scale = width / 800;
   const zoneLeft = zone.x * width;
   const zoneTop = zone.y * height;
   const zoneWidth = zone.width * width;
   const zoneHeight = zone.height * height;
-  ctx.clearRect(0, 0, width, height);
+  ctx.save();
   ctx.lineWidth = 1.5 * scale;
   ctx.fillStyle = '#ffffff0e';
   ctx.fillRect(zoneLeft, zoneTop, zoneWidth, zoneHeight);
@@ -30,21 +46,26 @@ export function drawOverlay(canvas, zone, frame, width = 1600, height = 900) {
   ctx.fillRect(labelLeft, labelTop, labelWidth, 20 * scale);
   ctx.fillStyle = '#fff';
   ctx.fillText(label, labelLeft + 6 * scale, labelTop + 14 * scale);
+  ctx.restore();
+}
 
-  if (!frame) return;
-  for (const object of frame.objects.slice(0, 8)) {
-    if (object.label === 'person') continue;
-    ctx.strokeRect(object.x * width, object.y * height, object.width * width, object.height * height);
-  }
-
-  if (!frame.pose) return;
+export function drawPose(ctx, pose) {
+  if (!pose) return;
+  const { width, height } = ctx.canvas;
+  ctx.save();
   ctx.beginPath();
   for (const [a, b] of POSE_CONNECTIONS) {
-    const start = frame.pose[a];
-    const end = frame.pose[b];
+    const start = pose[a];
+    const end = pose[b];
     if (!start || !end || start.visibility < 0.55 || end.visibility < 0.55) continue;
     ctx.moveTo(start.x * width, start.y * height);
     ctx.lineTo(end.x * width, end.y * height);
   }
+  ctx.strokeStyle = '#111';
+  ctx.lineWidth = 4 * width / 800;
   ctx.stroke();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 1.5 * width / 800;
+  ctx.stroke();
+  ctx.restore();
 }

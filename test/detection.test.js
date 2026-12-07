@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createSafetyMonitor } from '../src/detection.js';
+import { createSafetyMonitor, inspectFrame } from '../src/detection.js';
 
 const chair = { label: 'chair', score: 0.92, x: 0.43, y: 0.60, width: 0.15, height: 0.21 };
 
@@ -21,6 +21,13 @@ const upright = poseFrom({ shoulders: [0.50, 0.27], hips: [0.50, 0.49], ankles: 
 const down = poseFrom({ shoulders: [0.31, 0.83], hips: [0.47, 0.85], ankles: [0.67, 0.86] });
 const sitting = poseFrom({ shoulders: [0.44, 0.52], hips: [0.46, 0.71], ankles: [0.64, 0.86] });
 const bent = poseFrom({ shoulders: [0.38, 0.67], hips: [0.50, 0.53], ankles: [0.51, 0.86] });
+
+test('still image checks the same walkway zone and describes posture without a fall event', () => {
+  const frame = { objects: [chair], pose: down };
+  assert.deepEqual(inspectFrame(frame, undefined, 16 / 9), { obstruction: 'chair', posture: 'low' });
+  const outside = { x: 0, y: 0, width: 0.2, height: 0.2 };
+  assert.deepEqual(inspectFrame(frame, outside, 16 / 9), { obstruction: null, posture: 'low' });
+});
 
 function objectFrames(monitor, times, objects = [chair]) {
   return times.flatMap((time) => monitor.update({ objects, pose: null }, time));
