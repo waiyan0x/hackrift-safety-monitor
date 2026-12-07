@@ -2,20 +2,38 @@
 
 How might we spot potential hazards in shared spaces before they cause harm and help people nearby respond quickly when someone falls?
 
-This HackRift 2026 project will analyse live video from a fixed camera and use two alert paths. The first prototype will cover one marked campus walkway.
+This HackRift 2026 prototype analyses video from one fixed camera aimed at a marked campus walkway.
 
 ![System flow from the live camera to site staff and nearby people](hazard-and-fall-detection-system-flow.png)
 
-## Alert paths
+## Run locally
 
-- **Potential hazard.** The system checks a visible hazard against the pedestrian zone. If it flags a hazard, site staff receive an image, the camera location and the time so they can inspect the area.
-- **Possible fall.** The system looks for a sudden drop followed by the person staying down. An on-site speaker asks nearby people to check on the person and names the location.
+Use Node.js 20.19+, 22.12+, or a newer supported release.
 
-## First build
+```sh
+npm ci
+npm run dev
+```
 
-1. Display a webcam feed and mark the monitored walkway on screen.
-2. Detect one visible hazard and test whether it overlaps the marked area. Display an alert with a snapshot, location and timestamp.
-3. Track body movement across video frames to distinguish a possible fall from sitting, crouching or bending. Play a short local message for a possible fall.
-4. Test with staged or prerecorded footage. Report missed events, false alerts and time from the start of each event to its alert.
+Open the localhost address Vite prints. The first run downloads and verifies two MediaPipe models. The browser processes webcam footage and local files on the device.
 
-Start with a prerecorded positive and negative example for each alert path, then run both paths on the live demo camera. Keep scripted demo footage and detector training data out of Git.
+1. Select **Start camera** or choose a local video with **Use a video**.
+2. Open **Pedestrian zone** and position the dashed box over the walkway.
+3. Choose **Enable & test** to enable voice alerts through the device’s speaker. Automatic announcements are limited to the live camera.
+4. Use **Try sample alerts** to preview the log and review controls. The app labels those entries as samples.
+
+## What the prototype detects
+
+- **Potential obstruction.** MediaPipe’s EfficientDet-Lite0 detects familiar objects such as chairs, bags, bicycles and vehicles. The app logs a snapshot, camera location and time if an object stays inside the pedestrian zone.
+- **Possible fall.** MediaPipe’s Pose Landmarker tracks one person. The rule looks for an upright-to-low transition followed by a sustained low posture and requires visible shoulders, hips and at least one ankle. The app records the event and can play a message asking nearby people to check Walkway A.
+
+The alert log is local to the current page. This version uses a fixed camera view and trained general-purpose models. Tree-specific recognition, multiple-person fall tracking and external alert delivery are future prototype work.
+
+## Verify
+
+```sh
+npm test
+npm run build
+```
+
+For a demo evaluation, record missed events, false alerts and time to alert on staged positive and negative examples. Use files from different people and camera views to test generalisation.
