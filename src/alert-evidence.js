@@ -7,7 +7,7 @@ function csvCell(value) {
 }
 
 export function buildAlertCsv(records) {
-  const rows = records.filter((record) => record.source !== 'sample').map((record) => [
+  const rows = records.map((record) => [
     record.type, record.source, record.recordedAt, record.location,
     record.clipTimeSeconds?.toFixed(3), record.reviewed, record.title, record.detail,
   ].map(csvCell).join(','));

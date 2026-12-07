@@ -12,7 +12,10 @@ const canvas = element('overlay');
 const fileInput = element('video-file');
 const referenceImage = element('reference-image');
 const startCamera = element('start-camera');
+const openVideo = element('open-video');
 const stopMonitor = element('stop-monitor');
+const sourceModeButtons = document.querySelectorAll('[data-source-mode]');
+const fallComparison = element('fall-comparison');
 const alertList = element('alert-list');
 const speakerButton = element('speaker-button');
 const speaker = new Audio();
@@ -20,18 +23,15 @@ const dateFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute:
 const zoneInputs = Object.fromEntries(Object.keys(DEFAULT_ZONE).map((key) => [key, element(`zone-${key}`)]));
 
 const alertTypes = { hazard: 'Hazard', fall: 'Possible fall' };
-const sampleAlerts = [
-  { type: 'hazard', title: 'Obstacle in walkway', detail: 'A chair is inside the marked pedestrian zone.' },
-  { type: 'fall', title: 'Possible fall', detail: 'A person dropped rapidly and remained near the ground.' },
-];
 
 let zone = { ...DEFAULT_ZONE };
 let detection = createSafetyMonitor({ zone });
 let lastFrame = null;
 let visionPromise;
 let session = null;
+let sourceMode = 'camera';
+let hasVideoComparison = false;
 let speakerEnabled = false;
-let alertCount = 0;
 const alertRecords = [];
 const redrawImageTest = initializeImageTest(() => zone);
 
@@ -70,15 +70,51 @@ function setStatus(phase, label, explanation = '') {
   message.textContent = explanation;
 }
 
-function changeFeedLabel(label) {
-  element('feed-label').textContent = label;
+function renderSourceMode() {
+  const cameraMode = sourceMode === 'camera';
+  const videoMode = sourceMode === 'file';
+  const active = Boolean(session && !session.completed);
+  const hasPreview = !video.hidden;
+
+  for (const button of sourceModeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.sourceMode === sourceMode));
+  }
+
+  element('monitor-layout').hidden = !cameraMode && !videoMode;
+  element('photo-panel').hidden = sourceMode !== 'photo';
+  element('camera-title').textContent = cameraMode ? 'Camera view' : 'Video test';
+  element('camera-subtitle').hidden = !cameraMode;
+
+  startCamera.hidden = !cameraMode || active;
+  openVideo.hidden = !videoMode || active;
+  stopMonitor.hidden = !active;
+  stopMonitor.textContent = cameraMode ? 'Stop camera' : 'Stop video';
+
+  referenceImage.hidden = !cameraMode || hasPreview;
+  canvas.hidden = !cameraMode && !hasPreview;
+  const emptyFeed = element('feed-empty');
+  emptyFeed.hidden = !videoMode || hasPreview;
+  emptyFeed.textContent = active ? 'Opening video…' : 'Choose a video to check for hazards and falls.';
+  const feedLabel = element('feed-label');
+  feedLabel.hidden = !cameraMode && !hasPreview;
+  feedLabel.textContent = hasPreview ? (cameraMode ? 'Live camera' : 'Local video') : 'Reference image';
+
+  element('speaker-settings').hidden = !cameraMode;
+  fallComparison.hidden = !videoMode || !hasVideoComparison;
 }
 
-function stopSession(completed = false) {
+function changeSourceMode(mode) {
+  if (mode === sourceMode) return;
+  if (sourceMode === 'camera') speaker.pause();
+  sourceMode = mode;
+  stopSession();
+}
+
+function stopSession() {
   const previous = session;
   session = null;
   if (previous) {
-    if (previous.comparison) finishComparison(previous, completed);
+    if (previous.comparison) finishComparison(previous, previous.completed);
     cancelAnimationFrame(previous.frame);
     previous.stream?.getTracks().forEach((track) => track.stop());
     if (previous.url) URL.revokeObjectURL(previous.url);
@@ -89,12 +125,9 @@ function stopSession(completed = false) {
   video.removeAttribute('src');
   video.load();
   video.hidden = true;
-  referenceImage.hidden = false;
-  startCamera.hidden = false;
-  stopMonitor.hidden = true;
-  changeFeedLabel('Reference image');
   detection.reset();
   lastFrame = null;
+  renderSourceMode();
   renderOverlay();
   setStatus('idle', 'Standby');
 }
@@ -124,12 +157,12 @@ function explainInputError(error, kind) {
 }
 
 async function startSession(kind, file) {
+  if (sourceMode !== kind) return;
   stopSession();
   const current = { kind, frame: 0, stream: null, url: null, comparison: null };
   session = current;
-  element('fall-comparison').hidden = true;
-  startCamera.hidden = true;
-  stopMonitor.hidden = false;
+  if (kind === 'file') hasVideoComparison = false;
+  renderSourceMode();
   setStatus('loading', kind === 'camera' ? 'Opening camera' : 'Opening video');
 
   try {
@@ -168,8 +201,7 @@ async function startSession(kind, file) {
   if (session !== current) return;
   if (kind === 'file') video.pause();
   video.hidden = false;
-  referenceImage.hidden = true;
-  changeFeedLabel(kind === 'camera' ? 'Live camera' : 'Local video');
+  renderSourceMode();
   setStatus('loading', 'Loading models');
   renderOverlay();
 
@@ -179,9 +211,11 @@ async function startSession(kind, file) {
     if (kind === 'file') await video.play();
     if (session !== current) return;
     current.ready = true;
+    current.vision = vision;
     if (kind === 'file') {
       startComparison(current);
-      element('fall-comparison').hidden = false;
+      hasVideoComparison = true;
+      renderSourceMode();
     }
     setStatus('running', 'Analysing');
     analyzeFrames(current, vision);
@@ -282,7 +316,7 @@ function recordAlert(alert, source, eventTime) {
   const meta = appendText(item, 'div', '', 'alert-meta');
   const tag = appendText(meta, 'span', alertTypes[alert.type], 'alert-tag');
   tag.dataset.type = alert.type;
-  appendText(meta, 'span', source === 'sample' ? 'Sample' : 'Walkway A');
+  appendText(meta, 'span', 'Walkway A');
   if (source === 'file') appendText(meta, 'span', `Video · ${(eventTime / 1000).toFixed(2)} s`);
   const time = new Date();
   appendText(meta, 'time', dateFormat.format(time)).dateTime = time.toISOString();
@@ -294,14 +328,12 @@ function recordAlert(alert, source, eventTime) {
     clipTimeSeconds: source === 'file' ? eventTime / 1000 : null,
     reviewed: false,
   };
-  if (source !== 'sample') {
-    alertRecords.push(record);
-    element('alert-export').hidden = false;
-  }
+  alertRecords.push(record);
+  element('alert-export').hidden = false;
   appendText(item, 'h3', alert.title);
   appendText(item, 'p', alert.detail);
 
-  if (alert.type === 'hazard' && source !== 'sample' && video.videoWidth) {
+  if (alert.type === 'hazard' && video.videoWidth) {
     const image = document.createElement('img');
     image.src = captureSnapshot();
     image.alt = 'Camera snapshot at the time of the hazard alert';
@@ -320,9 +352,9 @@ function recordAlert(alert, source, eventTime) {
   if (alertList.children.length > 30) alertList.lastElementChild.remove();
   alertList.hidden = false;
   element('alert-empty').hidden = true;
-  alertCount++;
+  const alertCount = alertRecords.length;
   element('alert-count').textContent = `${alertCount} ${alertCount === 1 ? 'alert' : 'alerts'} this session`;
-  element('announcement').textContent = `${source === 'sample' ? 'Sample alert. ' : ''}${alert.title}. ${alert.detail}`;
+  element('announcement').textContent = `${alert.title}. ${alert.detail}`;
 
   if (alert.type === 'fall' && source === 'camera' && speakerEnabled) {
     playSpeaker('fall-alert.mp3').catch(() => setSpeaker(false, 'Sound was blocked. Enable and test again.'));
@@ -356,14 +388,14 @@ speakerButton.addEventListener('click', async () => {
   if (speakerEnabled) {
     speaker.pause();
     speaker.currentTime = 0;
-    setSpeaker(false, 'Voice alerts are off.');
+    setSpeaker(false, 'Voice alerts off');
     return;
   }
 
   speakerButton.disabled = true;
   try {
     await playSpeaker('speaker-test.mp3');
-    setSpeaker(true, 'Voice alerts are on for the live camera.');
+    setSpeaker(true, 'Voice alerts on');
   } catch {
     setSpeaker(false, 'Sound could not play. Check this tab’s audio settings.');
   } finally {
@@ -375,14 +407,17 @@ for (const [key, input] of Object.entries(zoneInputs)) {
   input.addEventListener('input', () => updateZone({ ...zone, [key]: Number(input.value) / 100 }));
 }
 element('reset-zone').addEventListener('click', () => updateZone({ ...DEFAULT_ZONE }));
-element('sample-alerts').addEventListener('click', (event) => {
-  for (const alert of sampleAlerts) recordAlert(alert, 'sample');
-  event.currentTarget.disabled = true;
-});
 element('export-alerts').addEventListener('click', downloadAlertEvidence);
+for (const button of sourceModeButtons) {
+  button.addEventListener('click', () => changeSourceMode(button.dataset.sourceMode));
+}
 startCamera.addEventListener('click', () => startSession('camera'));
-stopMonitor.addEventListener('click', () => stopSession());
-element('open-video').addEventListener('click', () => fileInput.click());
+stopMonitor.addEventListener('click', () => {
+  stopSession();
+  const start = sourceMode === 'camera' ? startCamera : openVideo;
+  start.focus();
+});
+openVideo.addEventListener('click', () => fileInput.click());
 fileInput.addEventListener('change', () => {
   const file = fileInput.files[0];
   if (file) startSession('file', file);
@@ -393,10 +428,18 @@ video.addEventListener('seeking', () => {
   if (session?.comparison) startComparison(session);
 });
 video.addEventListener('pause', () => {
-  if (session?.kind === 'file' && session.ready) setStatus('idle', 'Paused');
+  if (session?.kind === 'file' && session.ready && !video.ended && !session.completed) setStatus('idle', 'Paused');
 });
 video.addEventListener('playing', () => {
-  if (session?.kind === 'file' && session.ready) setStatus('running', 'Analysing');
+  if (session?.kind !== 'file' || !session.ready) return;
+  if (session.completed) {
+    session.completed = false;
+    detection.reset();
+    startComparison(session);
+    renderSourceMode();
+    analyzeFrames(session, session.vision);
+  }
+  setStatus('running', 'Analysing');
 });
 video.addEventListener('error', () => {
   if (session?.kind !== 'file' || !video.error) return;
@@ -406,7 +449,10 @@ video.addEventListener('error', () => {
 });
 video.addEventListener('ended', () => {
   if (session?.kind !== 'file') return;
-  stopSession(true);
+  session.completed = true;
+  cancelAnimationFrame(session.frame);
+  finishComparison(session, true);
+  renderSourceMode();
   setStatus('idle', 'Video finished');
 });
 referenceImage.addEventListener('load', renderOverlay);
@@ -416,4 +462,5 @@ window.addEventListener('pagehide', () => {
 });
 
 renderZoneInputs();
+renderSourceMode();
 renderOverlay();

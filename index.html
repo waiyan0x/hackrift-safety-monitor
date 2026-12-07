@@ -4,40 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f7f5" />
-    <title>Safety Monitor · HackRift</title>
+    <title>Safety Monitor</title>
   </head>
   <body>
     <header class="site-header">
       <div class="shell header-content">
         <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Safety Monitor</div>
-        <span class="header-note">HackRift prototype</span>
       </div>
     </header>
 
     <main class="shell">
       <div class="page-heading">
-        <div>
-          <p class="eyebrow">Shared-space safety</p>
-          <h1>Walkway monitor</h1>
-          <p class="page-description">Watch a marked zone for obstacles and possible falls.</p>
-        </div>
-        <div class="source-actions">
-          <input id="video-file" type="file" accept="video/*" hidden />
-          <a class="button button-secondary" href="#image-test-title">Test an image</a>
-          <button id="open-video" class="button button-secondary" type="button">Use a video</button>
-          <button id="start-camera" class="button button-primary" type="button">Start camera</button>
-          <button id="stop-monitor" class="button button-primary" type="button" hidden>Stop monitoring</button>
+        <h1>Walkway monitor</h1>
+        <div class="source-switcher" role="group" aria-label="Media source">
+          <button type="button" data-source-mode="camera" aria-pressed="true" aria-controls="monitor-layout">Camera</button>
+          <button type="button" data-source-mode="file" aria-pressed="false" aria-controls="monitor-layout">Video</button>
+          <button type="button" data-source-mode="photo" aria-pressed="false" aria-controls="photo-panel">Photo</button>
         </div>
       </div>
 
-      <div class="monitor-layout">
+      <div id="monitor-layout" class="monitor-layout">
         <section class="panel camera-panel" aria-labelledby="camera-title">
           <div class="panel-header">
             <div>
               <h2 id="camera-title">Camera view</h2>
-              <p class="panel-subtitle">Walkway A</p>
+              <p id="camera-subtitle" class="panel-subtitle">Walkway A</p>
             </div>
-            <span id="monitor-status" class="status" role="status" data-phase="idle">Standby</span>
+            <div class="camera-actions">
+              <span id="monitor-status" class="status" role="status" data-phase="idle">Standby</span>
+              <input id="video-file" type="file" accept="video/*" hidden />
+              <button id="open-video" class="button button-primary" type="button" hidden>Choose video</button>
+              <button id="start-camera" class="button button-primary" type="button">Start camera</button>
+              <button id="stop-monitor" class="button button-secondary" type="button" hidden>Stop camera</button>
+            </div>
           </div>
 
           <div id="feed" class="feed">
@@ -45,36 +44,18 @@
             <video id="video" muted playsinline aria-label="Video from the monitored area" hidden></video>
             <canvas id="overlay" aria-hidden="true"></canvas>
             <span id="feed-label" class="feed-label">Reference image</span>
+            <div id="feed-empty" class="feed-empty" hidden>Choose a video to check for hazards and falls.</div>
           </div>
 
           <p id="monitor-message" class="monitor-message" role="status" hidden></p>
-
-          <details id="zone-settings" class="zone-settings">
-            <summary>
-              <span class="zone-key" aria-hidden="true"></span>
-              <span class="zone-summary-text">Pedestrian zone</span>
-              <span class="zone-summary-action" aria-hidden="true">Adjust zone</span>
-            </summary>
-            <div class="zone-controls">
-              <p>Move or resize the dashed box to cover the walkway.</p>
-              <div class="zone-grid">
-                <label>Left <output id="zone-x-value">20%</output><input type="range" id="zone-x" min="0" max="90" /></label>
-                <label>Top <output id="zone-y-value">55%</output><input type="range" id="zone-y" min="0" max="90" /></label>
-                <label>Width <output id="zone-width-value">60%</output><input type="range" id="zone-width" min="10" max="100" /></label>
-                <label>Height <output id="zone-height-value">40%</output><input type="range" id="zone-height" min="10" max="100" /></label>
-              </div>
-              <button id="reset-zone" class="text-button" type="button">Reset zone</button>
-            </div>
-          </details>
         </section>
 
         <aside class="panel alert-panel" aria-labelledby="alerts-title">
           <div class="panel-header">
             <div>
-              <h2 id="alerts-title">Alert log</h2>
+              <h2 id="alerts-title">Alerts</h2>
               <p id="alert-count" class="panel-subtitle">0 alerts this session</p>
             </div>
-            <button id="sample-alerts" class="text-button" type="button">Try sample alerts</button>
           </div>
           <div id="alert-empty" class="alert-empty">
             <span class="empty-symbol" aria-hidden="true"></span>
@@ -88,34 +69,32 @@
             <h3 id="fall-comparison-title">Video fall comparison</h3>
             <dl>
               <div><dt>Current alert rule</dt><dd id="fall-current-rule"></dd></div>
-              <div><dt>Trained model</dt><dd id="fall-trained-model"></dd></div>
+              <div><dt>Experimental model</dt><dd id="fall-trained-model"></dd></div>
             </dl>
-            <p>Experimental model results stay in this video test.</p>
           </section>
-          <div class="speaker-settings">
+          <div id="speaker-settings" class="speaker-settings">
             <div>
               <h3>Nearby speaker</h3>
-              <p id="speaker-status" role="status">Enable voice alerts for possible falls.</p>
+              <p id="speaker-status" role="status">Voice alerts off</p>
             </div>
             <button id="speaker-button" class="button button-secondary button-small" type="button">Enable &amp; test</button>
           </div>
         </aside>
       </div>
 
-      <section class="panel image-test" aria-labelledby="image-test-title">
+      <section id="photo-panel" class="panel image-test" aria-labelledby="image-test-title" hidden>
         <div class="panel-header">
           <div>
-            <h2 id="image-test-title">Still image test</h2>
-            <p class="panel-subtitle">Check a local photo for objects and body posture.</p>
+            <h2 id="image-test-title">Photo test</h2>
           </div>
           <input id="image-test-file" type="file" accept="image/*" hidden />
-          <button id="image-test-choose" class="button button-secondary" type="button">Choose image</button>
+          <button id="image-test-choose" class="button button-primary" type="button">Choose photo</button>
         </div>
         <div class="image-test-layout">
           <div id="image-test-drop" class="image-test-drop">
             <div id="image-test-prompt" class="image-test-prompt">
-              <p>Drop an image here</p>
-              <p>Use a browser-supported image such as JPEG, PNG or WebP.</p>
+              <p>Drop a photo here</p>
+              <p>JPEG, PNG, or WebP</p>
             </div>
             <canvas id="image-test-preview" role="img" aria-label="Uploaded image with detection overlays" hidden></canvas>
           </div>
@@ -133,6 +112,24 @@
         </div>
         <p id="image-test-status" class="image-test-status" role="status" hidden></p>
       </section>
+
+      <details id="zone-settings" class="panel zone-settings">
+        <summary>
+          <span class="zone-key" aria-hidden="true"></span>
+          <span class="zone-summary-text">Pedestrian zone</span>
+          <span class="zone-summary-action" aria-hidden="true">Adjust zone</span>
+        </summary>
+        <div class="zone-controls">
+          <p>Move or resize the dashed box to cover the walkway.</p>
+          <div class="zone-grid">
+            <label>Left <output id="zone-x-value">20%</output><input type="range" id="zone-x" min="0" max="90" /></label>
+            <label>Top <output id="zone-y-value">55%</output><input type="range" id="zone-y" min="0" max="90" /></label>
+            <label>Width <output id="zone-width-value">60%</output><input type="range" id="zone-width" min="10" max="100" /></label>
+            <label>Height <output id="zone-height-value">40%</output><input type="range" id="zone-height" min="10" max="100" /></label>
+          </div>
+          <button id="reset-zone" class="text-button" type="button">Reset zone</button>
+        </div>
+      </details>
 
       <footer class="workspace-footer">Video and images are analysed on this device.</footer>
       <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>

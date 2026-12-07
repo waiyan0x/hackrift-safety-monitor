@@ -17,13 +17,10 @@ npm run dev
 
 Open the localhost address Vite prints. The first run downloads and verifies two MediaPipe models. The browser processes webcam footage and local files on the device.
 
-1. Select **Start camera** or choose a local video with **Use a video**.
-2. Open **Pedestrian zone** and position the dashed box over the walkway.
-3. Choose **Enable & test** to enable voice alerts through the device’s speaker. Automatic announcements are limited to the live camera.
-4. Use **Try sample alerts** to preview the log and review controls. The app labels those entries as samples.
-5. Use **Still image test** to choose or drop a photo. It draws the current pedestrian zone, shows recognised objects and estimates visible body posture. Video over time is needed to detect a fall.
-6. After a camera or video alert, choose **Download alert CSV** to save the event, review state and clip time for video recordings. Sample alerts stay in the preview log.
-7. When testing a video, compare **Current alert rule** and **Trained model** in the alert panel. The experimental classifier analyses two seconds of pose movement at a time, and its matches appear only in the comparison panel.
+- Select **Camera**, then **Start camera** to monitor live. Use **Enable & test** to enable fall announcements through the device’s speaker.
+- Select **Video**, then **Choose video** to test a recording. The alert panel shows the current rule and the experimental model side by side.
+- Select **Photo**, then **Choose photo** or drop an image to check the walkway and visible posture. Fall detection requires video.
+- Open **Pedestrian zone** to move or resize the dashed box. After a camera or video alert, use **Download alert CSV** to save event details and clip times.
 
 ## What the prototype detects
 
@@ -39,7 +36,7 @@ The alert log is local to the current page. This version uses a fixed camera vie
 
 ### Rehearse the demo
 
-Replay Subject 4 [staged fall 04](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/04.mp4) and [everyday activity 09](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/09.mp4) through **Use a video**. In Chrome, the trained model matched the staged fall while the current rule stayed quiet. Both stayed quiet on the everyday activity clip. Then show the marked walkway changing the result of a still-image check and use **Enable & test** to demonstrate speaker playback. [Dataset attribution](ml/README.md#data-and-attribution)
+Replay Subject 4 [staged fall 04](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/04.mp4) and [everyday activity 09](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/blob/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/09.mp4) through **Video**. In Chrome, the trained model matched the staged fall while the current rule stayed quiet. Both stayed quiet on the everyday activity clip. Then show the marked walkway changing the result of a still-image check and use **Enable & test** to demonstrate speaker playback. [Dataset attribution](ml/README.md#data-and-attribution)
 
 ## Verify
 
