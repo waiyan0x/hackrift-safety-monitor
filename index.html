@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <title>Safety Monitor</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-content">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span> Safety Monitor</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./" aria-current="page">Monitor</a>
+          <a href="./accuracy.html">Model accuracy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="page-heading">
+        <h1>Walkway monitor</h1>
+        <div class="source-switcher" role="group" aria-label="Media source">
+          <button type="button" data-source-mode="camera" aria-pressed="true" aria-controls="monitor-layout">Camera</button>
+          <button type="button" data-source-mode="file" aria-pressed="false" aria-controls="monitor-layout">Video</button>
+          <button type="button" data-source-mode="photo" aria-pressed="false" aria-controls="photo-panel">Photo</button>
+        </div>
+      </div>
+
+      <div id="monitor-layout" class="monitor-layout">
+        <section class="panel camera-panel" aria-labelledby="camera-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="camera-title">Camera view</h2>
+              <p id="camera-subtitle" class="panel-subtitle">Walkway A</p>
+            </div>
+            <div class="camera-actions">
+              <span id="monitor-status" class="status" role="status" data-phase="idle">Standby</span>
+              <input id="video-file" type="file" accept="video/*" hidden />
+              <button id="open-video" class="button button-primary" type="button" hidden>Choose video</button>
+              <button id="start-camera" class="button button-primary" type="button">Start camera</button>
+              <button id="stop-monitor" class="button button-secondary" type="button" hidden>Stop camera</button>
+            </div>
+          </div>
+
+          <div id="feed" class="feed">
+            <img id="reference-image" src="/walkway-preview.jpg" alt="Reference view of a covered campus walkway" />
+            <video id="video" muted playsinline aria-label="Video from the monitored area" hidden></video>
+            <canvas id="overlay" aria-hidden="true"></canvas>
+            <span id="feed-label" class="feed-label">Reference image</span>
+            <div id="feed-empty" class="feed-empty" hidden>Choose a video to check for hazards and falls.</div>
+          </div>
+
+          <p id="monitor-message" class="monitor-message" role="status" hidden></p>
+        </section>
+
+        <aside class="panel alert-panel" aria-labelledby="alerts-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="alerts-title">Alerts</h2>
+              <p id="alert-count" class="panel-subtitle">0 alerts this session</p>
+            </div>
+          </div>
+          <div id="alert-empty" class="alert-empty">
+            <span class="empty-symbol" aria-hidden="true"></span>
+            <p>No alerts yet</p>
+          </div>
+          <ol id="alert-list" class="alert-list" aria-label="Recorded alerts" hidden></ol>
+          <div id="alert-export" class="alert-export" hidden>
+            <button id="export-alerts" class="text-button" type="button">Download alert CSV</button>
+          </div>
+          <div id="speaker-settings" class="speaker-settings">
+            <div>
+              <h3>Nearby speaker</h3>
+              <p id="speaker-status" role="status">Voice alerts off</p>
+            </div>
+            <button id="speaker-button" class="button button-secondary button-small" type="button">Enable &amp; test</button>
+          </div>
+        </aside>
+      </div>
+
+      <section id="photo-panel" class="panel image-test" aria-labelledby="image-test-title" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="image-test-title">Photo test</h2>
+          </div>
+          <input id="image-test-file" type="file" accept="image/*" hidden />
+          <button id="image-test-choose" class="button button-primary" type="button">Choose photo</button>
+        </div>
+        <div class="image-test-layout">
+          <div id="image-test-drop" class="image-test-drop">
+            <div id="image-test-prompt" class="image-test-prompt">
+              <p>Drop a photo here</p>
+              <p>JPEG, PNG, or WebP</p>
+            </div>
+            <canvas id="image-test-preview" role="img" aria-label="Uploaded image with detection overlays" hidden></canvas>
+          </div>
+          <div id="image-test-results" class="image-test-results" hidden>
+            <p id="image-test-name" class="image-test-name"></p>
+            <h3>Obstruction check</h3>
+            <p id="image-test-walkway"></p>
+            <h3>Objects</h3>
+            <p id="image-test-object-message" hidden>No objects detected.</p>
+            <ul id="image-test-objects" class="image-test-objects" aria-label="Detected objects"></ul>
+            <h3>Posture</h3>
+            <p id="image-test-posture"></p>
+            <p class="image-test-note">Confirming a fall requires motion over time.</p>
+          </div>
+        </div>
+        <p id="image-test-status" class="image-test-status" role="status" hidden></p>
+      </section>
+
+      <footer class="workspace-footer">Video and images are analysed on this device.</footer>
+      <div id="announcement" class="sr-only" role="status" aria-atomic="true"></div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

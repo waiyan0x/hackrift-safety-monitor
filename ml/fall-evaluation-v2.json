@@ -1,0 +1,1669 @@
+{
+  "trainSubjects": [
+    1,
+    2,
+    3
+  ],
+  "trainClips": 119,
+  "trainingWindows": {
+    "fall": 384,
+    "nonFall": 2342
+  },
+  "datasetFrames": 10086,
+  "validation": {
+    "method": "Leave one development subject out",
+    "maximumFalseAlertRate": 0.2,
+    "selected": {
+      "recipe": {
+        "name": "expanded logistic",
+        "regularization": 0.035,
+        "hardNegatives": false
+      },
+      "threshold": 0.75,
+      "counts": {
+        "truePositive": 57,
+        "missedFall": 1,
+        "unscorableFall": 0,
+        "trueNegative": 51,
+        "falsePositive": 10,
+        "unscorableAdl": 0
+      },
+      "recall": 0.9827586206896551,
+      "falseAlertRate": 0.16393442622950818
+    },
+    "candidates": [
+      {
+        "recipe": {
+          "name": "expanded logistic",
+          "regularization": 0.035,
+          "hardNegatives": false
+        },
+        "threshold": 0.75,
+        "counts": {
+          "truePositive": 57,
+          "missedFall": 1,
+          "unscorableFall": 0,
+          "trueNegative": 51,
+          "falsePositive": 10,
+          "unscorableAdl": 0
+        },
+        "recall": 0.9827586206896551,
+        "falseAlertRate": 0.16393442622950818
+      },
+      {
+        "recipe": {
+          "name": "regularized hard-negative logistic",
+          "regularization": 0.12,
+          "hardNegatives": true
+        },
+        "threshold": 0.65,
+        "counts": {
+          "truePositive": 57,
+          "missedFall": 1,
+          "unscorableFall": 0,
+          "trueNegative": 51,
+          "falsePositive": 10,
+          "unscorableAdl": 0
+        },
+        "recall": 0.9827586206896551,
+        "falseAlertRate": 0.16393442622950818
+      },
+      {
+        "recipe": {
+          "name": "hard-negative logistic",
+          "regularization": 0.035,
+          "hardNegatives": true
+        },
+        "threshold": 0.7,
+        "counts": {
+          "truePositive": 57,
+          "missedFall": 1,
+          "unscorableFall": 0,
+          "trueNegative": 50,
+          "falsePositive": 11,
+          "unscorableAdl": 0
+        },
+        "recall": 0.9827586206896551,
+        "falseAlertRate": 0.18032786885245902
+      }
+    ]
+  },
+  "heuristicSourceSha256": "679d5da69cbce42fa894e92eba87d242f6c1ae4c4b6c6c0e80c7dd08c965b9e9",
+  "benchmarks": {
+    "originalGmdcsa24": {
+      "dataset": {
+        "name": "GMDCSA24 v2.1",
+        "doi": "10.5281/zenodo.13354453",
+        "license": "CC BY 4.0",
+        "sourceCommit": "5abac7693229900cf80f722e878fbb119211fc1c"
+      },
+      "subjects": [
+        4
+      ],
+      "clipCount": 20,
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 8,
+            "missedFall": 2,
+            "unscorableFall": 0,
+            "trueNegative": 7,
+            "falsePositive": 3,
+            "unscorableAdl": 0
+          },
+          "recall": 0.8,
+          "falseAlertRate": 0.3,
+          "outcomes": [
+            {
+              "path": "Subject 4/Fall/01.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2513,
+              "onsetMs": 1800,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/04.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3014,
+              "onsetMs": 1200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/05.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3520,
+              "onsetMs": 2700,
+              "scoredWindows": 26
+            },
+            {
+              "path": "Subject 4/Fall/07.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2750,
+              "onsetMs": 2400,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/08.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2300,
+              "scoredWindows": 19
+            },
+            {
+              "path": "Subject 4/Fall/10.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2780,
+              "onsetMs": 2200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/11.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2012,
+              "onsetMs": 1200,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/13.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1273,
+              "onsetMs": 300,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/Fall/14.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2006,
+              "onsetMs": 800,
+              "scoredWindows": 17
+            },
+            {
+              "path": "Subject 4/Fall/17.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2800,
+              "scoredWindows": 24
+            },
+            {
+              "path": "Subject 4/ADL/01.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 46
+            },
+            {
+              "path": "Subject 4/ADL/03.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 32
+            },
+            {
+              "path": "Subject 4/ADL/05.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3012,
+              "onsetMs": null,
+              "scoredWindows": 22
+            },
+            {
+              "path": "Subject 4/ADL/07.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 1776,
+              "onsetMs": null,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/ADL/09.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 45
+            },
+            {
+              "path": "Subject 4/ADL/12.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 31
+            },
+            {
+              "path": "Subject 4/ADL/14.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 30
+            },
+            {
+              "path": "Subject 4/ADL/16.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3753,
+              "onsetMs": null,
+              "scoredWindows": 25
+            },
+            {
+              "path": "Subject 4/ADL/18.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 53
+            },
+            {
+              "path": "Subject 4/ADL/20.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 66
+            }
+          ]
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 5,
+            "unscorableFall": 0,
+            "trueNegative": 8,
+            "falsePositive": 2,
+            "unscorableAdl": 0
+          },
+          "recall": 0.5,
+          "falseAlertRate": 0.2,
+          "outcomes": [
+            {
+              "path": "Subject 4/Fall/01.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2513,
+              "onsetMs": 1800,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/04.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3014,
+              "onsetMs": 1200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/05.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2700,
+              "scoredWindows": 26
+            },
+            {
+              "path": "Subject 4/Fall/07.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2750,
+              "onsetMs": 2400,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/08.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2300,
+              "scoredWindows": 19
+            },
+            {
+              "path": "Subject 4/Fall/10.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/11.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2012,
+              "onsetMs": 1200,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/13.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 300,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/Fall/14.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3277,
+              "onsetMs": 800,
+              "scoredWindows": 17
+            },
+            {
+              "path": "Subject 4/Fall/17.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2800,
+              "scoredWindows": 24
+            },
+            {
+              "path": "Subject 4/ADL/01.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 46
+            },
+            {
+              "path": "Subject 4/ADL/03.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 32
+            },
+            {
+              "path": "Subject 4/ADL/05.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3781,
+              "onsetMs": null,
+              "scoredWindows": 22
+            },
+            {
+              "path": "Subject 4/ADL/07.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 2011,
+              "onsetMs": null,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/ADL/09.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 45
+            },
+            {
+              "path": "Subject 4/ADL/12.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 31
+            },
+            {
+              "path": "Subject 4/ADL/14.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 30
+            },
+            {
+              "path": "Subject 4/ADL/16.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 25
+            },
+            {
+              "path": "Subject 4/ADL/18.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 53
+            },
+            {
+              "path": "Subject 4/ADL/20.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 66
+            }
+          ]
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 1,
+            "missedFall": 9,
+            "unscorableFall": 0,
+            "trueNegative": 10,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          },
+          "recall": 0.1,
+          "falseAlertRate": 0,
+          "outcomes": [
+            {
+              "path": "Subject 4/Fall/01.mp4",
+              "outcome": "truePositive",
+              "firstAlertMs": 3150
+            },
+            {
+              "path": "Subject 4/Fall/04.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/05.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/07.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/08.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/10.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/11.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/13.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/14.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/17.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/01.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/03.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/05.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/07.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/09.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/12.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/14.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/16.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/18.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/20.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            }
+          ]
+        }
+      }
+    },
+    "expandedGmdcsa24": {
+      "dataset": {
+        "name": "GMDCSA24 v2.1",
+        "doi": "10.5281/zenodo.13354453",
+        "license": "CC BY 4.0",
+        "sourceCommit": "5abac7693229900cf80f722e878fbb119211fc1c"
+      },
+      "subjects": [
+        4
+      ],
+      "clipCount": 35,
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 12,
+            "missedFall": 3,
+            "unscorableFall": 0,
+            "trueNegative": 14,
+            "falsePositive": 6,
+            "unscorableAdl": 0
+          },
+          "recall": 0.8,
+          "falseAlertRate": 0.3,
+          "outcomes": [
+            {
+              "path": "Subject 4/Fall/01.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2513,
+              "onsetMs": 1800,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/03.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3017,
+              "onsetMs": 1700,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/Fall/04.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3014,
+              "onsetMs": 1200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/05.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3520,
+              "onsetMs": 2700,
+              "scoredWindows": 26
+            },
+            {
+              "path": "Subject 4/Fall/06.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3517,
+              "onsetMs": 1100,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/07.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2750,
+              "onsetMs": 2400,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/08.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2300,
+              "scoredWindows": 19
+            },
+            {
+              "path": "Subject 4/Fall/09.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2300,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/10.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2780,
+              "onsetMs": 2200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/11.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2012,
+              "onsetMs": 1200,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/12.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2514,
+              "onsetMs": 1500,
+              "scoredWindows": 15
+            },
+            {
+              "path": "Subject 4/Fall/13.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1273,
+              "onsetMs": 300,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/Fall/14.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2006,
+              "onsetMs": 800,
+              "scoredWindows": 17
+            },
+            {
+              "path": "Subject 4/Fall/16.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 4022,
+              "onsetMs": 3200,
+              "scoredWindows": 15
+            },
+            {
+              "path": "Subject 4/Fall/17.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2800,
+              "scoredWindows": 24
+            },
+            {
+              "path": "Subject 4/ADL/01.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 46
+            },
+            {
+              "path": "Subject 4/ADL/02.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 39
+            },
+            {
+              "path": "Subject 4/ADL/03.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 32
+            },
+            {
+              "path": "Subject 4/ADL/04.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 48
+            },
+            {
+              "path": "Subject 4/ADL/05.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3012,
+              "onsetMs": null,
+              "scoredWindows": 22
+            },
+            {
+              "path": "Subject 4/ADL/06.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 1510,
+              "onsetMs": null,
+              "scoredWindows": 23
+            },
+            {
+              "path": "Subject 4/ADL/07.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 1776,
+              "onsetMs": null,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/ADL/08.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 46
+            },
+            {
+              "path": "Subject 4/ADL/09.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 45
+            },
+            {
+              "path": "Subject 4/ADL/10.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3519,
+              "onsetMs": null,
+              "scoredWindows": 37
+            },
+            {
+              "path": "Subject 4/ADL/11.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 39
+            },
+            {
+              "path": "Subject 4/ADL/12.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 31
+            },
+            {
+              "path": "Subject 4/ADL/13.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 18
+            },
+            {
+              "path": "Subject 4/ADL/14.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 30
+            },
+            {
+              "path": "Subject 4/ADL/15.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 18
+            },
+            {
+              "path": "Subject 4/ADL/16.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3753,
+              "onsetMs": null,
+              "scoredWindows": 25
+            },
+            {
+              "path": "Subject 4/ADL/17.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 18
+            },
+            {
+              "path": "Subject 4/ADL/18.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 53
+            },
+            {
+              "path": "Subject 4/ADL/19.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 2510,
+              "onsetMs": null,
+              "scoredWindows": 35
+            },
+            {
+              "path": "Subject 4/ADL/20.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 66
+            }
+          ]
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 9,
+            "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 16,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          },
+          "recall": 0.6,
+          "falseAlertRate": 0.2,
+          "outcomes": [
+            {
+              "path": "Subject 4/Fall/01.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2513,
+              "onsetMs": 1800,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/03.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3017,
+              "onsetMs": 1700,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/Fall/04.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3014,
+              "onsetMs": 1200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/05.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2700,
+              "scoredWindows": 26
+            },
+            {
+              "path": "Subject 4/Fall/06.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3751,
+              "onsetMs": 1100,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/07.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2750,
+              "onsetMs": 2400,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/08.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2300,
+              "scoredWindows": 19
+            },
+            {
+              "path": "Subject 4/Fall/09.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2300,
+              "scoredWindows": 21
+            },
+            {
+              "path": "Subject 4/Fall/10.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2200,
+              "scoredWindows": 8
+            },
+            {
+              "path": "Subject 4/Fall/11.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2012,
+              "onsetMs": 1200,
+              "scoredWindows": 14
+            },
+            {
+              "path": "Subject 4/Fall/12.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2514,
+              "onsetMs": 1500,
+              "scoredWindows": 15
+            },
+            {
+              "path": "Subject 4/Fall/13.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 300,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/Fall/14.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3277,
+              "onsetMs": 800,
+              "scoredWindows": 17
+            },
+            {
+              "path": "Subject 4/Fall/16.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 4022,
+              "onsetMs": 3200,
+              "scoredWindows": 15
+            },
+            {
+              "path": "Subject 4/Fall/17.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 2800,
+              "scoredWindows": 24
+            },
+            {
+              "path": "Subject 4/ADL/01.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 46
+            },
+            {
+              "path": "Subject 4/ADL/02.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 39
+            },
+            {
+              "path": "Subject 4/ADL/03.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 32
+            },
+            {
+              "path": "Subject 4/ADL/04.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 48
+            },
+            {
+              "path": "Subject 4/ADL/05.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3781,
+              "onsetMs": null,
+              "scoredWindows": 22
+            },
+            {
+              "path": "Subject 4/ADL/06.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 1779,
+              "onsetMs": null,
+              "scoredWindows": 23
+            },
+            {
+              "path": "Subject 4/ADL/07.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 2011,
+              "onsetMs": null,
+              "scoredWindows": 16
+            },
+            {
+              "path": "Subject 4/ADL/08.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 46
+            },
+            {
+              "path": "Subject 4/ADL/09.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 45
+            },
+            {
+              "path": "Subject 4/ADL/10.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 3753,
+              "onsetMs": null,
+              "scoredWindows": 37
+            },
+            {
+              "path": "Subject 4/ADL/11.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 39
+            },
+            {
+              "path": "Subject 4/ADL/12.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 31
+            },
+            {
+              "path": "Subject 4/ADL/13.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 18
+            },
+            {
+              "path": "Subject 4/ADL/14.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 30
+            },
+            {
+              "path": "Subject 4/ADL/15.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 18
+            },
+            {
+              "path": "Subject 4/ADL/16.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 25
+            },
+            {
+              "path": "Subject 4/ADL/17.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 18
+            },
+            {
+              "path": "Subject 4/ADL/18.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 53
+            },
+            {
+              "path": "Subject 4/ADL/19.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 35
+            },
+            {
+              "path": "Subject 4/ADL/20.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 66
+            }
+          ]
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 1,
+            "missedFall": 14,
+            "unscorableFall": 0,
+            "trueNegative": 20,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          },
+          "recall": 0.06666666666666667,
+          "falseAlertRate": 0,
+          "outcomes": [
+            {
+              "path": "Subject 4/Fall/01.mp4",
+              "outcome": "truePositive",
+              "firstAlertMs": 3150
+            },
+            {
+              "path": "Subject 4/Fall/03.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/04.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/05.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/06.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/07.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/08.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/09.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/10.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/11.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/12.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/13.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/14.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/16.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/Fall/17.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/01.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/02.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/03.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/04.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/05.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/06.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/07.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/08.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/09.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/10.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/11.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/12.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/13.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/14.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/15.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/16.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/17.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/18.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/19.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "Subject 4/ADL/20.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            }
+          ]
+        }
+      }
+    },
+    "external": {
+      "dataset": {
+        "name": "UR Fall Detection",
+        "doi": "10.1016/j.cmpb.2014.09.005",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      "subjects": [],
+      "clipCount": 12,
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 1,
+            "unscorableFall": 0,
+            "trueNegative": 3,
+            "falsePositive": 3,
+            "unscorableAdl": 0
+          },
+          "recall": 0.8333333333333334,
+          "falseAlertRate": 0.5,
+          "outcomes": [
+            {
+              "path": "fall-01-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3767,
+              "onsetMs": 2733,
+              "scoredWindows": 15
+            },
+            {
+              "path": "fall-06-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1767,
+              "onsetMs": 333,
+              "scoredWindows": 10
+            },
+            {
+              "path": "fall-11-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2500,
+              "onsetMs": 1600,
+              "scoredWindows": 14
+            },
+            {
+              "path": "fall-16-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1767,
+              "onsetMs": 533,
+              "scoredWindows": 4
+            },
+            {
+              "path": "fall-21-cam0.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 667,
+              "scoredWindows": 3
+            },
+            {
+              "path": "fall-26-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1500,
+              "onsetMs": 400,
+              "scoredWindows": 4
+            },
+            {
+              "path": "adl-01-cam0.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 4267,
+              "onsetMs": null,
+              "scoredWindows": 12
+            },
+            {
+              "path": "adl-08-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 16
+            },
+            {
+              "path": "adl-15-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 17
+            },
+            {
+              "path": "adl-22-cam0.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 4767,
+              "onsetMs": null,
+              "scoredWindows": 11
+            },
+            {
+              "path": "adl-29-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 11
+            },
+            {
+              "path": "adl-36-cam0.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 8767,
+              "onsetMs": null,
+              "scoredWindows": 34
+            }
+          ]
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 1,
+            "unscorableFall": 0,
+            "trueNegative": 5,
+            "falsePositive": 1,
+            "unscorableAdl": 0
+          },
+          "recall": 0.8333333333333334,
+          "falseAlertRate": 0.16666666666666666,
+          "outcomes": [
+            {
+              "path": "fall-01-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 3767,
+              "onsetMs": 2733,
+              "scoredWindows": 15
+            },
+            {
+              "path": "fall-06-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1767,
+              "onsetMs": 333,
+              "scoredWindows": 10
+            },
+            {
+              "path": "fall-11-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 2767,
+              "onsetMs": 1600,
+              "scoredWindows": 14
+            },
+            {
+              "path": "fall-16-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1767,
+              "onsetMs": 533,
+              "scoredWindows": 4
+            },
+            {
+              "path": "fall-21-cam0.mp4",
+              "class": "Fall",
+              "outcome": "missedFall",
+              "firstAlertMs": null,
+              "onsetMs": 667,
+              "scoredWindows": 3
+            },
+            {
+              "path": "fall-26-cam0.mp4",
+              "class": "Fall",
+              "outcome": "truePositive",
+              "firstAlertMs": 1500,
+              "onsetMs": 400,
+              "scoredWindows": 4
+            },
+            {
+              "path": "adl-01-cam0.mp4",
+              "class": "ADL",
+              "outcome": "falsePositive",
+              "firstAlertMs": 4500,
+              "onsetMs": null,
+              "scoredWindows": 12
+            },
+            {
+              "path": "adl-08-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 16
+            },
+            {
+              "path": "adl-15-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 17
+            },
+            {
+              "path": "adl-22-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 11
+            },
+            {
+              "path": "adl-29-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 11
+            },
+            {
+              "path": "adl-36-cam0.mp4",
+              "class": "ADL",
+              "outcome": "trueNegative",
+              "firstAlertMs": null,
+              "onsetMs": null,
+              "scoredWindows": 34
+            }
+          ]
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 0,
+            "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 6,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          },
+          "recall": 0,
+          "falseAlertRate": 0,
+          "outcomes": [
+            {
+              "path": "fall-01-cam0.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "fall-06-cam0.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "fall-11-cam0.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "fall-16-cam0.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "fall-21-cam0.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "fall-26-cam0.mp4",
+              "outcome": "missedFall",
+              "firstAlertMs": null
+            },
+            {
+              "path": "adl-01-cam0.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "adl-08-cam0.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "adl-15-cam0.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "adl-22-cam0.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "adl-29-cam0.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            },
+            {
+              "path": "adl-36-cam0.mp4",
+              "outcome": "trueNegative",
+              "firstAlertMs": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

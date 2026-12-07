@@ -1,0 +1,324 @@
+{
+  "videoModel": "v3",
+  "cameraModel": "v3",
+  "candidateModelSha256": "1c94df79a7e81abecc5170f5d1ae1d6ea6b4ff868d57119f1e2edf5df5a89b9e",
+  "benchmarks": {
+    "expandedGmdcsa24": {
+      "clipCount": 35,
+      "dataset": {
+        "name": "GMDCSA24 v2.1",
+        "doi": "10.5281/zenodo.13354453",
+        "license": "CC BY 4.0",
+        "sourceCommit": "5abac7693229900cf80f722e878fbb119211fc1c"
+      },
+      "subjects": [
+        4
+      ],
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 12,
+            "missedFall": 3,
+            "unscorableFall": 0,
+            "trueNegative": 14,
+            "falsePositive": 6,
+            "unscorableAdl": 0
+          }
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 9,
+            "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 16,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "v3": {
+          "counts": {
+            "truePositive": 9,
+            "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 16,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 8,
+            "missedFall": 7,
+            "unscorableFall": 0,
+            "trueNegative": 16,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 1,
+            "missedFall": 14,
+            "unscorableFall": 0,
+            "trueNegative": 20,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          }
+        }
+      }
+    },
+    "originalGmdcsa24": {
+      "clipCount": 20,
+      "dataset": {
+        "name": "GMDCSA24 v2.1",
+        "doi": "10.5281/zenodo.13354453",
+        "license": "CC BY 4.0",
+        "sourceCommit": "5abac7693229900cf80f722e878fbb119211fc1c"
+      },
+      "subjects": [
+        4
+      ],
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 8,
+            "missedFall": 2,
+            "unscorableFall": 0,
+            "trueNegative": 7,
+            "falsePositive": 3,
+            "unscorableAdl": 0
+          }
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 5,
+            "unscorableFall": 0,
+            "trueNegative": 8,
+            "falsePositive": 2,
+            "unscorableAdl": 0
+          }
+        },
+        "v3": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 5,
+            "unscorableFall": 0,
+            "trueNegative": 8,
+            "falsePositive": 2,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 4,
+            "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 8,
+            "falsePositive": 2,
+            "unscorableAdl": 0
+          }
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 1,
+            "missedFall": 9,
+            "unscorableFall": 0,
+            "trueNegative": 10,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          }
+        }
+      }
+    },
+    "external": {
+      "clipCount": 12,
+      "dataset": {
+        "name": "UR Fall Detection",
+        "doi": "10.1016/j.cmpb.2014.09.005",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      "subjects": [],
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 1,
+            "unscorableFall": 0,
+            "trueNegative": 3,
+            "falsePositive": 3,
+            "unscorableAdl": 0
+          }
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 1,
+            "unscorableFall": 0,
+            "trueNegative": 5,
+            "falsePositive": 1,
+            "unscorableAdl": 0
+          }
+        },
+        "v3": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 1,
+            "unscorableFall": 0,
+            "trueNegative": 3,
+            "falsePositive": 3,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 1,
+            "unscorableFall": 0,
+            "trueNegative": 3,
+            "falsePositive": 3,
+            "unscorableAdl": 0
+          }
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 0,
+            "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 6,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          }
+        }
+      }
+    },
+    "externalFresh": {
+      "clipCount": 58,
+      "dataset": {
+        "name": "UR Fall Detection",
+        "doi": "10.1016/j.cmpb.2014.09.005",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      "subjects": [],
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 16,
+            "missedFall": 8,
+            "unscorableFall": 0,
+            "trueNegative": 10,
+            "falsePositive": 24,
+            "unscorableAdl": 0
+          }
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 15,
+            "missedFall": 9,
+            "unscorableFall": 0,
+            "trueNegative": 25,
+            "falsePositive": 9,
+            "unscorableAdl": 0
+          }
+        },
+        "v3": {
+          "counts": {
+            "truePositive": 17,
+            "missedFall": 7,
+            "unscorableFall": 0,
+            "trueNegative": 11,
+            "falsePositive": 23,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 16,
+            "missedFall": 8,
+            "unscorableFall": 0,
+            "trueNegative": 12,
+            "falsePositive": 22,
+            "unscorableAdl": 0
+          }
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 1,
+            "missedFall": 23,
+            "unscorableFall": 0,
+            "trueNegative": 34,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          }
+        }
+      }
+    },
+    "edfHeldOut": {
+      "clipCount": 31,
+      "dataset": {
+        "name": "EDF",
+        "doi": "10.5281/zenodo.15494102"
+      },
+      "subjects": [
+        5
+      ],
+      "temporalAnnotations": true,
+      "models": {
+        "v1": {
+          "counts": {
+            "truePositive": 6,
+            "missedFall": 2,
+            "unscorableFall": 0,
+            "trueNegative": 19,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "v2": {
+          "counts": {
+            "truePositive": 6,
+            "missedFall": 2,
+            "unscorableFall": 0,
+            "trueNegative": 19,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "v3": {
+          "counts": {
+            "truePositive": 6,
+            "missedFall": 2,
+            "unscorableFall": 0,
+            "trueNegative": 19,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 3,
+            "unscorableFall": 0,
+            "trueNegative": 19,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "rule": {
+          "counts": {
+            "truePositive": 1,
+            "missedFall": 7,
+            "unscorableFall": 0,
+            "trueNegative": 23,
+            "falsePositive": 0,
+            "unscorableAdl": 0
+          }
+        }
+      }
+    }
+  }
+}

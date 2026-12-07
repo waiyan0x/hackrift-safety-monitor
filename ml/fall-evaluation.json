@@ -1,0 +1,787 @@
+{
+  "dataset": {
+    "name": "GMDCSA24 v2.1",
+    "doi": "10.5281/zenodo.13354453",
+    "license": "CC BY 4.0",
+    "sourceCommit": "5abac7693229900cf80f722e878fbb119211fc1c"
+  },
+  "trainSubjects": [
+    1,
+    2,
+    3
+  ],
+  "testSubject": 4,
+  "extractedFrames": 4982,
+  "trainingWindows": {
+    "fall": 188,
+    "nonFall": 1098
+  },
+  "evaluatedClips": 20,
+  "counts": {
+    "truePositive": 8,
+    "missedFall": 2,
+    "unscorableFall": 0,
+    "trueNegative": 7,
+    "falsePositive": 3,
+    "unscorableAdl": 0
+  },
+  "fallRecallIncludingUnscorable": 0.8,
+  "adlFalseAlertRateOnScoredClips": 0.3,
+  "heuristic": {
+    "sourceSha256": "973dcb6b4f9167d734a12274e5c6d4f107ec1715f10c1c502e53ca2bc875bbcb",
+    "counts": {
+      "truePositive": 1,
+      "missedFall": 9,
+      "unscorableFall": 0,
+      "trueNegative": 10,
+      "falsePositive": 0,
+      "unscorableAdl": 0
+    },
+    "heldOutResults": [
+      {
+        "path": "Subject 4/Fall/01.mp4",
+        "outcome": "truePositive",
+        "firstAlertMs": 3150
+      },
+      {
+        "path": "Subject 4/Fall/04.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/05.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/07.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/08.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/10.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/11.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/13.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/14.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/Fall/17.mp4",
+        "outcome": "missedFall",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/01.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/03.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/05.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/07.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/09.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/12.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/14.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/16.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/18.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      },
+      {
+        "path": "Subject 4/ADL/20.mp4",
+        "outcome": "trueNegative",
+        "firstAlertMs": null
+      }
+    ]
+  },
+  "trainingManifest": [
+    {
+      "path": "Subject 1/Fall/01.mp4",
+      "onsetMs": 3400,
+      "scoredWindows": {
+        "fall": 2,
+        "nonFall": 9
+      }
+    },
+    {
+      "path": "Subject 1/Fall/03.mp4",
+      "onsetMs": 2500,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 5
+      }
+    },
+    {
+      "path": "Subject 1/Fall/04.mp4",
+      "onsetMs": 2300,
+      "scoredWindows": {
+        "fall": 4,
+        "nonFall": 5
+      }
+    },
+    {
+      "path": "Subject 1/Fall/06.mp4",
+      "onsetMs": 2200,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 4
+      }
+    },
+    {
+      "path": "Subject 1/Fall/08.mp4",
+      "onsetMs": 800,
+      "scoredWindows": {
+        "fall": 8,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 1/Fall/09.mp4",
+      "onsetMs": 700,
+      "scoredWindows": {
+        "fall": 6,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 1/Fall/11.mp4",
+      "onsetMs": 1000,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 1/Fall/13.mp4",
+      "onsetMs": 400,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 1/Fall/14.mp4",
+      "onsetMs": 300,
+      "scoredWindows": {
+        "fall": 8,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 1/Fall/16.mp4",
+      "onsetMs": 2800,
+      "scoredWindows": {
+        "fall": 8,
+        "nonFall": 7
+      }
+    },
+    {
+      "path": "Subject 1/ADL/01.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 29
+      }
+    },
+    {
+      "path": "Subject 1/ADL/03.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 23
+      }
+    },
+    {
+      "path": "Subject 1/ADL/04.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 20
+      }
+    },
+    {
+      "path": "Subject 1/ADL/06.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 45
+      }
+    },
+    {
+      "path": "Subject 1/ADL/08.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 22
+      }
+    },
+    {
+      "path": "Subject 1/ADL/09.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 16
+      }
+    },
+    {
+      "path": "Subject 1/ADL/11.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 34
+      }
+    },
+    {
+      "path": "Subject 1/ADL/13.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 22
+      }
+    },
+    {
+      "path": "Subject 1/ADL/14.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 20
+      }
+    },
+    {
+      "path": "Subject 1/ADL/16.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 10
+      }
+    },
+    {
+      "path": "Subject 2/Fall/01.mp4",
+      "onsetMs": 1400,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 1
+      }
+    },
+    {
+      "path": "Subject 2/Fall/05.mp4",
+      "onsetMs": 800,
+      "scoredWindows": {
+        "fall": 8,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 2/Fall/07.mp4",
+      "onsetMs": 2000,
+      "scoredWindows": {
+        "fall": 5,
+        "nonFall": 3
+      }
+    },
+    {
+      "path": "Subject 2/Fall/10.mp4",
+      "onsetMs": 2000,
+      "scoredWindows": {
+        "fall": 5,
+        "nonFall": 3
+      }
+    },
+    {
+      "path": "Subject 2/Fall/12.mp4",
+      "onsetMs": 6900,
+      "scoredWindows": {
+        "fall": 6,
+        "nonFall": 23
+      }
+    },
+    {
+      "path": "Subject 2/Fall/15.mp4",
+      "onsetMs": 7700,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 26
+      }
+    },
+    {
+      "path": "Subject 2/Fall/17.mp4",
+      "onsetMs": 2500,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 5
+      }
+    },
+    {
+      "path": "Subject 2/Fall/20.mp4",
+      "onsetMs": 7900,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 27
+      }
+    },
+    {
+      "path": "Subject 2/Fall/22.mp4",
+      "onsetMs": 1300,
+      "scoredWindows": {
+        "fall": 8,
+        "nonFall": 1
+      }
+    },
+    {
+      "path": "Subject 2/Fall/25.mp4",
+      "onsetMs": 3000,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 7
+      }
+    },
+    {
+      "path": "Subject 2/ADL/01.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 42
+      }
+    },
+    {
+      "path": "Subject 2/ADL/03.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 44
+      }
+    },
+    {
+      "path": "Subject 2/ADL/06.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 37
+      }
+    },
+    {
+      "path": "Subject 2/ADL/08.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 51
+      }
+    },
+    {
+      "path": "Subject 2/ADL/11.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 36
+      }
+    },
+    {
+      "path": "Subject 2/ADL/13.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 16
+      }
+    },
+    {
+      "path": "Subject 2/ADL/16.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 40
+      }
+    },
+    {
+      "path": "Subject 2/ADL/18.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 42
+      }
+    },
+    {
+      "path": "Subject 2/ADL/21.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 37
+      }
+    },
+    {
+      "path": "Subject 2/ADL/23.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 25
+      }
+    },
+    {
+      "path": "Subject 3/Fall/02.mp4",
+      "onsetMs": 2600,
+      "scoredWindows": {
+        "fall": 5,
+        "nonFall": 6
+      }
+    },
+    {
+      "path": "Subject 3/Fall/04.mp4",
+      "onsetMs": 1200,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 3/Fall/07.mp4",
+      "onsetMs": 1000,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 0
+      }
+    },
+    {
+      "path": "Subject 3/Fall/10.mp4",
+      "onsetMs": 1700,
+      "scoredWindows": {
+        "fall": 6,
+        "nonFall": 2
+      }
+    },
+    {
+      "path": "Subject 3/Fall/12.mp4",
+      "onsetMs": 1600,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 2
+      }
+    },
+    {
+      "path": "Subject 3/Fall/13.mp4",
+      "onsetMs": 1400,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 1
+      }
+    },
+    {
+      "path": "Subject 3/Fall/15.mp4",
+      "onsetMs": 1900,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 3
+      }
+    },
+    {
+      "path": "Subject 3/Fall/17.mp4",
+      "onsetMs": 1400,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 1
+      }
+    },
+    {
+      "path": "Subject 3/Fall/19.mp4",
+      "onsetMs": 2000,
+      "scoredWindows": {
+        "fall": 4,
+        "nonFall": 3
+      }
+    },
+    {
+      "path": "Subject 3/Fall/21.mp4",
+      "onsetMs": 5400,
+      "scoredWindows": {
+        "fall": 7,
+        "nonFall": 17
+      }
+    },
+    {
+      "path": "Subject 3/ADL/01.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 31
+      }
+    },
+    {
+      "path": "Subject 3/ADL/03.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 36
+      }
+    },
+    {
+      "path": "Subject 3/ADL/06.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 32
+      }
+    },
+    {
+      "path": "Subject 3/ADL/08.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 16
+      }
+    },
+    {
+      "path": "Subject 3/ADL/10.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 46
+      }
+    },
+    {
+      "path": "Subject 3/ADL/13.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 25
+      }
+    },
+    {
+      "path": "Subject 3/ADL/15.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 27
+      }
+    },
+    {
+      "path": "Subject 3/ADL/17.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 45
+      }
+    },
+    {
+      "path": "Subject 3/ADL/20.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 34
+      }
+    },
+    {
+      "path": "Subject 3/ADL/22.mp4",
+      "onsetMs": null,
+      "scoredWindows": {
+        "fall": 0,
+        "nonFall": 34
+      }
+    }
+  ],
+  "heldOutResults": [
+    {
+      "path": "Subject 4/Fall/01.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 2513,
+      "onsetMs": 1800,
+      "scoredWindows": 14
+    },
+    {
+      "path": "Subject 4/Fall/04.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 3014,
+      "onsetMs": 1200,
+      "scoredWindows": 8
+    },
+    {
+      "path": "Subject 4/Fall/05.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 3520,
+      "onsetMs": 2700,
+      "scoredWindows": 26
+    },
+    {
+      "path": "Subject 4/Fall/07.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 2750,
+      "onsetMs": 2400,
+      "scoredWindows": 21
+    },
+    {
+      "path": "Subject 4/Fall/08.mp4",
+      "class": "Fall",
+      "outcome": "missedFall",
+      "firstAlertMs": null,
+      "onsetMs": 2300,
+      "scoredWindows": 19
+    },
+    {
+      "path": "Subject 4/Fall/10.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 2780,
+      "onsetMs": 2200,
+      "scoredWindows": 8
+    },
+    {
+      "path": "Subject 4/Fall/11.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 2012,
+      "onsetMs": 1200,
+      "scoredWindows": 14
+    },
+    {
+      "path": "Subject 4/Fall/13.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 1273,
+      "onsetMs": 300,
+      "scoredWindows": 16
+    },
+    {
+      "path": "Subject 4/Fall/14.mp4",
+      "class": "Fall",
+      "outcome": "truePositive",
+      "firstAlertMs": 2006,
+      "onsetMs": 800,
+      "scoredWindows": 17
+    },
+    {
+      "path": "Subject 4/Fall/17.mp4",
+      "class": "Fall",
+      "outcome": "missedFall",
+      "firstAlertMs": null,
+      "onsetMs": 2800,
+      "scoredWindows": 24
+    },
+    {
+      "path": "Subject 4/ADL/01.mp4",
+      "class": "ADL",
+      "outcome": "trueNegative",
+      "firstAlertMs": null,
+      "onsetMs": null,
+      "scoredWindows": 46
+    },
+    {
+      "path": "Subject 4/ADL/03.mp4",
+      "class": "ADL",
+      "outcome": "trueNegative",
+      "firstAlertMs": null,
+      "onsetMs": null,
+      "scoredWindows": 32
+    },
+    {
+      "path": "Subject 4/ADL/05.mp4",
+      "class": "ADL",
+      "outcome": "falsePositive",
+      "firstAlertMs": 3012,
+      "onsetMs": null,
+      "scoredWindows": 22
+    },
+    {
+      "path": "Subject 4/ADL/07.mp4",
+      "class": "ADL",
+      "outcome": "falsePositive",
+      "firstAlertMs": 1776,
+      "onsetMs": null,
+      "scoredWindows": 16
+    },
+    {
+      "path": "Subject 4/ADL/09.mp4",
+      "class": "ADL",
+      "outcome": "trueNegative",
+      "firstAlertMs": null,
+      "onsetMs": null,
+      "scoredWindows": 45
+    },
+    {
+      "path": "Subject 4/ADL/12.mp4",
+      "class": "ADL",
+      "outcome": "trueNegative",
+      "firstAlertMs": null,
+      "onsetMs": null,
+      "scoredWindows": 31
+    },
+    {
+      "path": "Subject 4/ADL/14.mp4",
+      "class": "ADL",
+      "outcome": "trueNegative",
+      "firstAlertMs": null,
+      "onsetMs": null,
+      "scoredWindows": 30
+    },
+    {
+      "path": "Subject 4/ADL/16.mp4",
+      "class": "ADL",
+      "outcome": "falsePositive",
+      "firstAlertMs": 3753,
+      "onsetMs": null,
+      "scoredWindows": 25
+    },
+    {
+      "path": "Subject 4/ADL/18.mp4",
+      "class": "ADL",
+      "outcome": "trueNegative",
+      "firstAlertMs": null,
+      "onsetMs": null,
+      "scoredWindows": 53
+    },
+    {
+      "path": "Subject 4/ADL/20.mp4",
+      "class": "ADL",
+      "outcome": "trueNegative",
+      "firstAlertMs": null,
+      "onsetMs": null,
+      "scoredWindows": 66
+    }
+  ]
+}
