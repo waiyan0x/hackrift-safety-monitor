@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { FALL_FEATURE_NAMES, predictFallFeatures, predictFallWindow, summarizeFallWindow } from '../src/fall-model.js';
+import { FALL_TEMPORAL_FEATURE_NAMES, predictTemporalFeatures } from './fall-temporal.js';
+import { temporalWindows } from './fall-v3-clips.js';
 
 function frames(down) {
   return Array.from({ length: 17 }, (_, index) => {
@@ -56,4 +59,28 @@ test('v2 uses the same window interface and its recorded validation threshold', 
   assert.ok(predictFallWindow(frames(true), trained) > predictFallWindow(frames(false), trained));
   assert.equal(trained.threshold, evaluation.validation.selected.threshold);
   assert.equal(evaluation.benchmarks.originalGmdcsa24.clipCount, 20);
+});
+
+test('v3 report matches the fitted weights and trajectory feature order', async () => {
+  const [source, report] = await Promise.all([
+    readFile(new URL('./fall-model-v3.json', import.meta.url), 'utf8'),
+    readFile(new URL('./fall-evaluation-v3.json', import.meta.url), 'utf8').then(JSON.parse),
+  ]);
+  const model = JSON.parse(source);
+  assert.equal(report.candidateModelSha256, createHash('sha256').update(source).digest('hex'));
+  assert.deepEqual(model.featureNames, FALL_TEMPORAL_FEATURE_NAMES);
+
+  const featuresAtEnd = (down) => temporalWindows({
+    aspectRatio: 16 / 9,
+    samples: frames(down).map(({ timestampMs, pose }) => [
+      timestampMs, [11, 12, 23, 24, 27, 28].map((index) => {
+        const { x, y, visibility } = pose[index];
+        return [x, y, visibility];
+      }),
+    ]),
+  }).at(-1).features;
+  const standing = featuresAtEnd(false);
+  const fallen = featuresAtEnd(true);
+  assert.equal(fallen.length, model.featureNames.length);
+  assert.ok(predictTemporalFeatures(fallen, model) > predictTemporalFeatures(standing, model));
 });

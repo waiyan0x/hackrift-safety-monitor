@@ -18,9 +18,30 @@
 .evaluation-metric meter::-moz-meter-bar { border-radius: 10px; background: #343434; }
 .evaluation-note { margin: 0 18px 13px; color: var(--muted); font-size: .76rem; line-height: 1.4; }
 
+.fall-upgrade { margin: 0 14px 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.fall-upgrade-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.fall-upgrade-table th, .fall-upgrade-table td { padding: 10px 12px; line-height: 1.35; vertical-align: top; }
+.fall-upgrade-table thead { background: #f5f5f5; }
+.fall-upgrade-table thead th { color: #242424; font-size: .8rem; }
+.fall-upgrade-table thead th:first-child { width: 39%; }
+.fall-upgrade-table thead th:last-child { width: 17%; }
+.fall-upgrade-table thead span, .fall-rate { display: block; margin-top: 2px; color: var(--muted); font-size: .72rem; font-weight: 500; }
+.fall-upgrade-table tbody tr { border-top: 1px solid var(--line); }
+.fall-upgrade-table tbody th { color: #3d3d3d; font-size: .82rem; font-weight: 650; }
+.fall-upgrade-table td { font-size: .93rem; font-weight: 720; font-variant-numeric: tabular-nums; }
+.fall-upgrade-table td:nth-child(3) { background: #fafafa; }
+.fall-coverage { padding: 10px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; line-height: 1.4; }
+.fall-history { margin-bottom: 12px; }
+.fall-history summary { width: fit-content; min-height: 34px; margin: 0 18px; padding: 6px 0; color: #333; cursor: pointer; font-size: .81rem; font-weight: 670; }
+.fall-history .evaluation-grid { padding-top: 6px; padding-bottom: 0; }
+
 @media (max-width: 560px) {
   .accuracy-page { width: calc(100% - 28px); }
   .evaluation-grid { grid-template-columns: 1fr; }
   .evaluation-field { width: 100%; }
+  .fall-upgrade { margin-inline: 10px; }
+  .fall-upgrade-table th, .fall-upgrade-table td { padding-inline: 6px; }
+  .fall-upgrade-table thead th:first-child { width: 36%; }
+  .fall-upgrade-table thead th:last-child { width: 22%; }
   .site-nav a { padding-inline: 6px; font-size: .76rem; }
 }

@@ -58,3 +58,26 @@ node ml/train-fall-v2.js "$fall_v2_dir/poses.json" \
 ```
 
 `fall-model-v2.json` contains the selected model. `fall-evaluation-v2.json` records the validation comparison, the live rule's source hash, and all three held-out comparisons with individual outcomes.
+
+## V3 temporal model
+
+V3 learns from a 2.4-second sequence of pose landmarks. Its features describe coordinated hip and shoulder descent, how long the person stays low, and whether they recover. Training uses 3,878 windows from 233 clips across GMDCSA24 subjects 1–3 and EDF subjects 1–4. Each validation fold withholds an entire participant. The selected logistic model requires two consecutive scores of at least 0.61. In subject-separated validation, it detected 57 of 58 GMDCSA24 falls with 14 false alerts on 61 daily activities, and 25 of 32 EDF falls with 19 false alerts on 82 activities.
+
+On the 58 additional UR Fall clips, V1 caught **16 of 24 falls** with **24 false alerts on 34 activities**. V3 caught **17 of 24 falls** with **23 false alerts**. On expanded GMDCSA24, V3 reduced false alerts from 6 to 4 and detected 9 of 15 falls, down from 12. On the reserved EDF participant, both versions detected 6 of 8 falls with 4 false alerts on 23 activities. The Model accuracy page also includes the original, overlapping GMDCSA24 subset and the disjoint 12-clip UR Fall set. The test clips were held out of fitting and threshold calibration. These results come from staged falls. V3 remains an offline comparator.
+
+EDF view 1 recordings and original fall times are from Zhong Zhang, Christopher Conly and Vassilis Athitsos. We used activity timing from the OmniFall annotations to segment the recordings. The V3 weights are shared for noncommercial research under CC BY-NC-SA 4.0. The UR Fall clips were used for local evaluation. [EDF data and CC BY 4.0 license](https://zenodo.org/records/15494102) · [EDF paper](https://doi.org/10.1007/978-3-319-14364-4_19) · [OmniFall annotations and license](https://huggingface.co/datasets/simplexsigil2/omnifall)
+
+To reproduce V3, use the original and expanded GMDCSA24 pose files from the earlier instructions. Download the official EDF ZIP and OmniFall `labels/edf.csv`, then run the following commands. The EDF extractor keeps subjects 1–4 and the reserved subject 5 in separate files.
+
+```sh
+edf_work_dir=$(mktemp -d)
+"$fall_work_dir/.venv/bin/python" ml/extract-edf-poses.py \
+  "$edf_work_dir" /path/to/EDF.zip /path/to/edf.csv \
+  --view 1 --development-subjects 1 2 3 4 --heldout-subjects 5
+"$fall_work_dir/.venv/bin/python" ml/extract-urfall-poses.py "$fall_v2_dir" --subset untouched
+node ml/train-fall-v3.js "$fall_v2_dir/poses.json" "$edf_work_dir/edf-development-poses.json"
+node ml/evaluate-fall-v3.js \
+  "$fall_v2_dir/poses.json" "$fall_work_dir/poses.json" \
+  "$fall_v2_dir/urfall-poses.json" "$fall_v2_dir/urfall-untouched-poses.json" \
+  "$edf_work_dir/edf-heldout-poses.json"
+```

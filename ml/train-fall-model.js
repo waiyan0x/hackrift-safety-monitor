@@ -97,7 +97,7 @@ export function train(rows, sourceCommit, regularization = 0.035) {
   };
 }
 
-function outcomeForAlert(clip, firstAlert, scored) {
+export function outcomeForAlert(clip, firstAlert, scored) {
   if (clip.class === 'Fall') {
     const alertedDuringFall = firstAlert !== null && (clip.onsetMs === null || (
       firstAlert >= clip.onsetMs - 125 && firstAlert <= Math.min(clip.endMs + 250, clip.onsetMs + 4000)
