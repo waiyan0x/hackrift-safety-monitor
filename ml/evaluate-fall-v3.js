@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
+import { createFallMonitor } from '../src/fall-monitor.js';
 import { evaluateTemporalClip, temporalWindows } from './fall-v3-clips.js';
-import { clipWindows, compareHeuristic, countOutcomes, evaluate } from './train-fall-model.js';
+import { clipWindows, compareHeuristic, countOutcomes, evaluate, outcomeForAlert, toSample } from './train-fall-model.js';
 
 const [expandedPath, originalPath, urPath, newUrPath, edfPath, output = 'ml/fall-evaluation-v3.json'] = process.argv.slice(2);
 if (!edfPath) {
@@ -25,13 +26,27 @@ if (fresh.clips.some(({ path }) => urOriginalPaths.has(path)) || edf.clips.some(
   throw new Error('Expected disjoint UR sets and EDF subject 5 only');
 }
 
+function replayFallMonitor(clip) {
+  const monitor = createFallMonitor();
+  let firstAlertMs = null;
+  for (const frame of clip.samples) {
+    const sample = toSample(frame, clip.aspectRatio);
+    if (monitor.update(sample)) {
+      firstAlertMs = sample.timestampMs;
+      break;
+    }
+  }
+  return { outcome: outcomeForAlert(clip, firstAlertMs, monitor.hasScored) };
+}
+
 function benchmark(clips, dataset, subjects) {
-  const outcomes = { v1: [], v2: [], v3: [], rule: [] };
+  const outcomes = { v1: [], v2: [], v3: [], v3Runtime: [], rule: [] };
   for (const clip of clips) {
     const windows = clipWindows(clip);
     outcomes.v1.push(evaluate(clip, windows, v1));
     outcomes.v2.push(evaluate(clip, windows, v2));
     outcomes.v3.push(evaluateTemporalClip(clip, temporalWindows(clip), v3));
+    outcomes.v3Runtime.push(replayFallMonitor(clip));
     outcomes.rule.push(compareHeuristic(clip));
   }
 
@@ -54,7 +69,8 @@ const benchmarks = {
   edfHeldOut: benchmark(edf.clips, { name: 'EDF', doi: '10.5281/zenodo.15494102' }, [5]),
 };
 const report = {
-  videoModel: 'v1',
+  videoModel: 'v3',
+  cameraModel: 'v3',
   candidateModelSha256: createHash('sha256').update(v3Source).digest('hex'),
   benchmarks,
 };

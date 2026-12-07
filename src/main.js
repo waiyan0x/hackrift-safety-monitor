@@ -3,8 +3,7 @@ import { detectTrafficCones, loadConeDetector } from './cone-vision.js';
 import { createSafetyMonitor } from './detection.js';
 import { initializeImageTest } from './image-inspection.js';
 import { buildAlertCsv } from './alert-evidence.js';
-import { createFallComparison } from './fall-comparison.js';
-import fallModel from '../ml/fall-model.json';
+import { createFallMonitor } from './fall-monitor.js';
 import { drawOverlay } from './overlay.js';
 
 const element = (id) => document.getElementById(id);
@@ -16,7 +15,6 @@ const startCamera = element('start-camera');
 const openVideo = element('open-video');
 const stopMonitor = element('stop-monitor');
 const sourceModeButtons = document.querySelectorAll('[data-source-mode]');
-const fallComparison = element('fall-comparison');
 const alertList = element('alert-list');
 const speakerButton = element('speaker-button');
 const speaker = new Audio();
@@ -26,12 +24,11 @@ const alertTypes = { hazard: 'Hazard', fall: 'Possible fall' };
 const CONE_SAMPLE_INTERVAL_MS = 250;
 const MAX_CONE_RESULT_AGE_MS = 500;
 
-const detection = createSafetyMonitor();
+const hazardMonitor = createSafetyMonitor();
 let lastFrame = null;
 let visionPromise;
 let session = null;
 let sourceMode = 'camera';
-let hasVideoComparison = false;
 let speakerEnabled = false;
 const alertRecords = [];
 initializeImageTest();
@@ -88,7 +85,6 @@ function renderSourceMode() {
   feedLabel.textContent = hasPreview ? (cameraMode ? 'Live camera' : 'Local video') : 'Reference image';
 
   element('speaker-settings').hidden = !cameraMode;
-  fallComparison.hidden = !videoMode || !hasVideoComparison;
 }
 
 function changeSourceMode(mode) {
@@ -102,7 +98,6 @@ function stopSession() {
   const previous = session;
   session = null;
   if (previous) {
-    if (previous.comparison) finishComparison(previous, previous.completed);
     cancelAnimationFrame(previous.frame);
     previous.stream?.getTracks().forEach((track) => track.stop());
     if (previous.url) URL.revokeObjectURL(previous.url);
@@ -113,7 +108,7 @@ function stopSession() {
   video.removeAttribute('src');
   video.load();
   video.hidden = true;
-  detection.reset();
+  hazardMonitor.reset();
   lastFrame = null;
   renderSourceMode();
   renderOverlay();
@@ -147,9 +142,11 @@ function explainInputError(error, kind) {
 async function startSession(kind, file) {
   if (sourceMode !== kind) return;
   stopSession();
-  const current = { kind, frame: 0, stream: null, url: null, comparison: null, cones: createConeObservation() };
+  const current = {
+    kind, frame: 0, stream: null, url: null,
+    falls: createFallMonitor(), cones: createConeObservation(),
+  };
   session = current;
-  if (kind === 'file') hasVideoComparison = false;
   renderSourceMode();
   setStatus('loading', kind === 'camera' ? 'Opening camera' : 'Opening video');
 
@@ -202,11 +199,6 @@ async function startSession(kind, file) {
     if (session !== current) return;
     current.ready = true;
     current.vision = vision;
-    if (kind === 'file') {
-      startComparison(current);
-      hasVideoComparison = true;
-      renderSourceMode();
-    }
     showAnalysing(current);
     analyzeFrames(current, vision);
   } catch (error) {
@@ -260,7 +252,7 @@ function analyzeFrames(current, vision) {
   let lastVideoTime = -1;
 
   function nextFrame(timestamp) {
-    if (session !== current) return;
+    if (session !== current || current.completed) return;
     if (!video.paused && !video.seeking && video.readyState >= 2 &&
         video.currentTime !== lastVideoTime && timestamp - lastAnalysis >= 105) {
       lastAnalysis = timestamp;
@@ -271,10 +263,11 @@ function analyzeFrames(current, vision) {
         const eventTime = current.kind === 'file' ? lastVideoTime * 1000 : timestamp;
         current.eventTime = eventTime;
         const aspectRatio = video.videoWidth / video.videoHeight;
-        const events = detection.update(lastFrame, eventTime, aspectRatio);
-        if (current.comparison) compareVideoFalls(current, events, lastFrame.pose, eventTime, aspectRatio);
+        const events = hazardMonitor.update({ objects: lastFrame.objects }, eventTime);
+        const fall = current.falls.update({ pose: lastFrame.pose, timestampMs: eventTime, aspectRatio });
         renderOverlay();
         for (const event of events) recordAlert(event, current.kind, eventTime);
+        if (fall) recordAlert(fall, current.kind, eventTime);
         void observeCones(current, eventTime);
       } catch (error) {
         console.error(error);
@@ -290,36 +283,12 @@ function analyzeFrames(current, vision) {
   current.frame = requestAnimationFrame(nextFrame);
 }
 
-function startComparison(current) {
-  current.comparison = createFallComparison(fallModel);
-  current.ruleFallAt = null;
-  current.modelFallAt = null;
-  current.scoredWindows = 0;
-  element('fall-current-rule').textContent = 'Checking video…';
-  element('fall-trained-model').textContent = 'Checking video…';
-}
-
-function compareVideoFalls(current, events, pose, timestampMs, aspectRatio) {
-  if (current.ruleFallAt === null && events.some((event) => event.type === 'fall')) {
-    current.ruleFallAt = timestampMs;
-    element('fall-current-rule').textContent = `Alert at ${(timestampMs / 1000).toFixed(2)} s`;
-  }
-
-  if (current.modelFallAt !== null) return;
-  const result = current.comparison.update({ pose, timestampMs, aspectRatio });
-  current.scoredWindows = result.scoredWindows;
-  if (result.matchTime !== null) {
-    current.modelFallAt = result.matchTime;
-    element('fall-trained-model').textContent = `Match at ${(result.matchTime / 1000).toFixed(2)} s`;
-  }
-}
-
-function finishComparison(current, completed) {
-  if (current.ruleFallAt === null) element('fall-current-rule').textContent = completed ? 'No fall alert' : 'Video test interrupted';
-  if (current.modelFallAt === null) {
-    const result = current.scoredWindows ? 'No model match' : 'Insufficient pose evidence';
-    element('fall-trained-model').textContent = completed ? result : 'Video test interrupted';
-  }
+function resetSourceEvidence(current) {
+  hazardMonitor.reset();
+  current.falls.reset();
+  current.cones = createConeObservation();
+  lastFrame = null;
+  renderOverlay();
 }
 
 function appendText(parent, tagName, text, className) {
@@ -450,13 +419,7 @@ fileInput.addEventListener('change', () => {
   fileInput.value = '';
 });
 video.addEventListener('seeking', () => {
-  detection.reset();
-  if (session) {
-    session.cones = createConeObservation();
-    lastFrame = null;
-    renderOverlay();
-  }
-  if (session?.comparison) startComparison(session);
+  if (session?.kind === 'file') resetSourceEvidence(session);
 });
 video.addEventListener('pause', () => {
   if (session?.kind === 'file' && session.ready && !video.ended && !session.completed) setStatus('idle', 'Paused');
@@ -465,9 +428,7 @@ video.addEventListener('playing', () => {
   if (session?.kind !== 'file' || !session.ready) return;
   if (session.completed) {
     session.completed = false;
-    detection.reset();
-    session.cones = createConeObservation();
-    startComparison(session);
+    resetSourceEvidence(session);
     renderSourceMode();
     analyzeFrames(session, session.vision);
   }
@@ -483,7 +444,6 @@ video.addEventListener('ended', () => {
   if (session?.kind !== 'file') return;
   session.completed = true;
   cancelAnimationFrame(session.frame);
-  finishComparison(session, true);
   renderSourceMode();
   setStatus('idle', 'Video finished');
 });

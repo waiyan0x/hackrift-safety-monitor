@@ -1,6 +1,6 @@
-# Local fall classifier experiment
+# Local fall detection models
 
-The classifier uses a two-second history of MediaPipe landmarks. Seven features capture torso angle, starting and ending posture, and the speed and amount of vertical movement. A regularized logistic regression learns how to weight those features. Its score is suitable for comparison on prerecorded clips and does not represent a calibrated probability of injury or a reliable emergency alert.
+The V1 classifier uses a two-second history of MediaPipe landmarks. Seven features capture torso angle, starting and ending posture, and the speed and amount of vertical movement. A regularized logistic regression learns how to weight those features. Scores are model outputs for detecting possible falls. Their relationship to injury or emergency risk has not been calibrated.
 
 ## Data and attribution
 
@@ -43,7 +43,7 @@ The **external UR Fall sample** used 12 separately sourced clips. V1 and V2 each
 
 The UR Fall Detection Dataset is by Bogdan Kwolek and Michał Kępski and was used for local noncommercial research evaluation. We took the RGB half of each original side-view preview and applied the source’s per-frame fall labels. The dataset is licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and its recordings stay outside the repository. [Source dataset](https://fenix.ur.edu.pl/~mkepski/ds/uf.html) · [Dataset paper](https://doi.org/10.1016/j.cmpb.2014.09.005)
 
-The external sample favours V2 on specificity at the same recall. The Subject 4 sample shows a cost in recall. These small staged tests do not establish field performance. The fit and comparisons do not change the live alert rule.
+The external sample favours V2 on specificity at the same recall. The Subject 4 sample shows a cost in recall. V2 remains a historical comparator. Field performance is still unmeasured.
 
 After reproducing V1 above, keep its scratch landmarks and extract the expanded and external sets into a second scratch directory.
 
@@ -63,7 +63,9 @@ node ml/train-fall-v2.js "$fall_v2_dir/poses.json" \
 
 V3 learns from a 2.4-second sequence of pose landmarks. Its features describe coordinated hip and shoulder descent, how long the person stays low, and whether they recover. Training uses 3,878 windows from 233 clips across GMDCSA24 subjects 1–3 and EDF subjects 1–4. Each validation fold withholds an entire participant. The selected logistic model requires two consecutive scores of at least 0.61. In subject-separated validation, it detected 57 of 58 GMDCSA24 falls with 14 false alerts on 61 daily activities, and 25 of 32 EDF falls with 19 false alerts on 82 activities.
 
-On the 58 additional UR Fall clips, V1 caught **16 of 24 falls** with **24 false alerts on 34 activities**. V3 caught **17 of 24 falls** with **23 false alerts**. On expanded GMDCSA24, V3 reduced false alerts from 6 to 4 and detected 9 of 15 falls, down from 12. On the reserved EDF participant, both versions detected 6 of 8 falls with 4 false alerts on 23 activities. The Model accuracy page also includes the original, overlapping GMDCSA24 subset and the disjoint 12-clip UR Fall set. The test clips were held out of fitting and threshold calibration. These results come from staged falls. V3 remains an offline comparator.
+On the 58 additional UR Fall clips, V1 caught **16 of 24 falls** with **24 false alerts on 34 activities**. V3 caught **17 of 24 falls** with **23 false alerts**. On expanded GMDCSA24, V3 reduced false alerts from 6 to 4 and detected 9 of 15 falls, down from 12. On the reserved EDF participant, both versions detected 6 of 8 falls with 4 false alerts on 23 activities. The Model accuracy page also includes the original, overlapping GMDCSA24 subset and the disjoint 12-clip UR Fall set. The test clips were held out of fitting and threshold calibration. These results come from staged falls.
+
+Camera and Video use V3 to log possible falls. Camera can also play a prompt to check the scene if the speaker is enabled. The app clears temporal evidence after a tracking gap longer than 500 ms. The Model accuracy page replays the staged pose sequences through this alert logic. It reports 8 of 15 falls and 4 false alerts on 20 daily activities for expanded GMDCSA24, and 16 of 24 falls and 22 false alerts on 34 daily activities for the additional UR clips. The report retains the original feature-only scores alongside these replay counts. Live campus performance is still unmeasured.
 
 EDF view 1 recordings and original fall times are from Zhong Zhang, Christopher Conly and Vassilis Athitsos. We used activity timing from the OmniFall annotations to segment the recordings. The V3 weights are shared for noncommercial research under CC BY-NC-SA 4.0. The UR Fall clips were used for local evaluation. [EDF data and CC BY 4.0 license](https://zenodo.org/records/15494102) · [EDF paper](https://doi.org/10.1007/978-3-319-14364-4_19) · [OmniFall annotations and license](https://huggingface.co/datasets/simplexsigil2/omnifall)
 

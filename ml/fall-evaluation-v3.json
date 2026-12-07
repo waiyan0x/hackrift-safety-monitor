@@ -1,5 +1,6 @@
 {
-  "videoModel": "v1",
+  "videoModel": "v3",
+  "cameraModel": "v3",
   "candidateModelSha256": "1c94df79a7e81abecc5170f5d1ae1d6ea6b4ff868d57119f1e2edf5df5a89b9e",
   "benchmarks": {
     "expandedGmdcsa24": {
@@ -39,6 +40,16 @@
           "counts": {
             "truePositive": 9,
             "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 16,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 8,
+            "missedFall": 7,
             "unscorableFall": 0,
             "trueNegative": 16,
             "falsePositive": 4,
@@ -100,6 +111,16 @@
             "unscorableAdl": 0
           }
         },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 4,
+            "missedFall": 6,
+            "unscorableFall": 0,
+            "trueNegative": 8,
+            "falsePositive": 2,
+            "unscorableAdl": 0
+          }
+        },
         "rule": {
           "counts": {
             "truePositive": 1,
@@ -143,6 +164,16 @@
           }
         },
         "v3": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 1,
+            "unscorableFall": 0,
+            "trueNegative": 3,
+            "falsePositive": 3,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
           "counts": {
             "truePositive": 5,
             "missedFall": 1,
@@ -204,6 +235,16 @@
             "unscorableAdl": 0
           }
         },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 16,
+            "missedFall": 8,
+            "unscorableFall": 0,
+            "trueNegative": 12,
+            "falsePositive": 22,
+            "unscorableAdl": 0
+          }
+        },
         "rule": {
           "counts": {
             "truePositive": 1,
@@ -251,6 +292,16 @@
           "counts": {
             "truePositive": 6,
             "missedFall": 2,
+            "unscorableFall": 0,
+            "trueNegative": 19,
+            "falsePositive": 4,
+            "unscorableAdl": 0
+          }
+        },
+        "v3Runtime": {
+          "counts": {
+            "truePositive": 5,
+            "missedFall": 3,
             "unscorableFall": 0,
             "trueNegative": 19,
             "falsePositive": 4,

@@ -12,7 +12,7 @@ const SCORE_THRESHOLD = 0.5;
 const WINDOW_STRIDE_SAMPLES = 2;
 const FEATURE_COUNT = FALL_FEATURE_NAMES.length;
 
-function toSample([timestampMs, points], aspectRatio) {
+export function toSample([timestampMs, points], aspectRatio) {
   if (!points) return { timestampMs, pose: null, aspectRatio };
   const pose = [];
   points.forEach(([x, y, visibility], index) => {

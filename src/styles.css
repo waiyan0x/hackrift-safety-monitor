@@ -95,11 +95,6 @@ h2 { font-size: 1.06rem; font-weight: 720; line-height: 1.25; letter-spacing: -.
 .alert-item img { display: block; width: 100%; max-height: 117px; object-fit: cover; margin-top: 10px; border-radius: 4px; }
 .alert-item .text-button { margin-top: 3px; }
 .alert-export { padding: 2px 18px; border-top: 1px solid #eee; text-align: right; }
-.fall-comparison { padding: 14px 18px; border-top: 1px solid #eee; }
-.fall-comparison h3 { font-size: .88rem; }
-.fall-comparison dl { display: grid; gap: 7px; margin: 8px 0; font-size: .76rem; }
-.fall-comparison dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
-.fall-comparison dd { margin: 0; font-weight: 670; font-variant-numeric: tabular-nums; }
 .speaker-settings { gap: 10px; padding: 13px 18px; border-top: 1px solid #eee; }
 .workspace-footer { padding: 15px 0 25px; color: var(--muted); font-size: .76rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

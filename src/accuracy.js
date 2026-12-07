@@ -67,12 +67,12 @@ function renderCard(title, role, metrics) {
 function renderFallSelection() {
   const set = fallEvaluation.benchmarks[fallSelect.value];
   const [, description] = fallSets[fallSelect.value];
-  const { counts } = set.models.v3;
+  const { counts } = set.models.v3Runtime;
   document.getElementById('fall-test-description').textContent = `${set.clipCount} staged clips ${description}`;
-  document.getElementById('fall-method').textContent = set.temporalAnnotations
-    ? 'First alerts are checked against the timing of staged falls. Performance on campus cameras is still unmeasured.'
-    : 'Results are scored per staged clip. Performance on campus cameras is still unmeasured.';
-  fallResults.replaceChildren(renderCard('Fall model V3', 'Offline evaluation', fallMetrics(counts)));
+  const fallRole = fallEvaluation.cameraModel === 'v3' && fallEvaluation.videoModel === 'v3'
+    ? 'Used in Camera and Video'
+    : 'Offline evaluation';
+  fallResults.replaceChildren(renderCard('Fall model V3', fallRole, fallMetrics(counts)));
   const unscorable = counts.unscorableFall + counts.unscorableAdl;
   fallCoverage.hidden = unscorable === 0;
   fallCoverage.textContent = `Clips with insufficient pose evidence · ${unscorable}`;
