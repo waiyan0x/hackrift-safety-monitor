@@ -47,3 +47,13 @@ test('the checked-in weights match the running feature pipeline', async () => {
   assert.ok(uprightScore > 0 && fallScore < 1 && fallScore > uprightScore);
   assert.equal(predictFallWindow([], trained), null);
 });
+
+test('v2 uses the same window interface and its recorded validation threshold', async () => {
+  const [trained, evaluation] = await Promise.all([
+    readFile(new URL('./fall-model-v2.json', import.meta.url), 'utf8').then(JSON.parse),
+    readFile(new URL('./fall-evaluation-v2.json', import.meta.url), 'utf8').then(JSON.parse),
+  ]);
+  assert.ok(predictFallWindow(frames(true), trained) > predictFallWindow(frames(false), trained));
+  assert.equal(trained.threshold, evaluation.validation.selected.threshold);
+  assert.equal(evaluation.benchmarks.originalGmdcsa24.clipCount, 20);
+});

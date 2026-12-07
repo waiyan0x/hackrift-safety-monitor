@@ -105,6 +105,8 @@ def extract_clip(task):
                 if not okay:
                     continue
 
+                if clip.get("cropRightHalf"):
+                    frame = frame[:, frame.shape[1] // 2:]
                 height, width = frame.shape[:2]
                 aspect_ratio = width / height
                 rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)

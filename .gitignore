@@ -10,4 +10,5 @@ dist/
 recordings/
 datasets/
 public/models/
+public/ort/
 public/wasm/

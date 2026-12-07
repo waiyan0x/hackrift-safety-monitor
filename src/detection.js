@@ -1,5 +1,8 @@
-const HAZARD_LABELS = new Set(['chair', 'suitcase', 'backpack', 'bicycle', 'car', 'truck', 'bus', 'motorcycle']);
+import evaluation from '../ml/hazard-evaluation-v2.json' with { type: 'json' };
+
+const HAZARD_LABELS = new Set(['chair', 'suitcase', 'backpack', 'bicycle', 'car', 'truck', 'bus', 'motorcycle', 'traffic cone']);
 const MIN_OBJECT_CONFIDENCE = 0.55;
+export const TRAFFIC_CONE_MIN_SCORE = evaluation.browserCandidate.threshold;
 const HAZARD_DWELL_MS = 500;
 const HAZARD_CLEAR_MS = 900;
 const HAZARD_COOLDOWN_MS = 2000;
@@ -20,7 +23,8 @@ function findHazard(objects, previous) {
   let closestDistance = MAX_CONTACT_SHIFT;
 
   for (const box of objects) {
-    if (!HAZARD_LABELS.has(box.label) || !Number.isFinite(box.score) || box.score < MIN_OBJECT_CONFIDENCE) continue;
+    const minimum = box.label === 'traffic cone' ? TRAFFIC_CONE_MIN_SCORE : MIN_OBJECT_CONFIDENCE;
+    if (!HAZARD_LABELS.has(box.label) || !Number.isFinite(box.score) || box.score < minimum) continue;
     if (box.width <= 0 || box.height <= 0) continue;
 
     // The bottom center helps match the same object across consecutive frames.

@@ -20,19 +20,20 @@ Open the localhost address Vite prints. The first run downloads and verifies two
 - Select **Camera**, then **Start camera** to monitor live. Use **Enable & test** to enable fall announcements through the device’s speaker.
 - Select **Video**, then **Choose video** to test a recording. The alert panel shows the current rule and the experimental model side by side.
 - Select **Photo**, then **Choose photo** or drop an image to check the walkway and visible posture. Fall detection requires video.
+- Open **Model accuracy** to compare the detectors on held-out test sets.
 - After a camera or video alert, use **Download alert CSV** to save event details and clip times.
 
 ## What the prototype detects
 
-- **Potential obstruction.** MediaPipe’s EfficientDet-Lite0 checks the full frame for familiar objects such as chairs, bags, bicycles and vehicles. The app logs a snapshot, location and time when a recognised obstruction stays visible across consecutive frames.
+- **Potential obstruction.** MediaPipe’s EfficientDet-Lite0 checks the full frame for objects such as chairs, bags, bicycles and vehicles. A fine-tuned SSDLite model adds traffic cones in Camera, Video and Photo. Camera and Video log an alert after an object stays visible across consecutive frames.
 - **Possible fall.** MediaPipe’s Pose Landmarker tracks one person. The rule looks for an upright-to-low transition followed by a sustained low posture and requires visible shoulders, hips and at least one ankle. The app records the event and can play a message asking nearby people to check Walkway A.
 
-The alert log is local to the current page. This version uses a fixed camera view and trained general-purpose models. Tree-specific recognition, multiple-person fall tracking and external alert delivery are future prototype work.
+The alert log is local to the current page. This version uses a fixed camera view and tracks one person. Tree-specific recognition, multiple-person fall tracking and external alert delivery are future prototype work.
 
 ## Custom model experiments
 
-- **Falls.** The experimental local classifier detected 8 of 10 staged falls from one held-out participant and flagged 3 of 10 everyday activities. The live alert rule detected 1 staged fall and flagged 0 everyday activities on that same test. The comparison panel exposes this trade-off while the current rule controls the live speaker. [Training and evaluation](ml/README.md)
-- **Traffic cones.** The higher-precision local detector experiment reached 45.9% precision and 37.8% recall on capture sequences held out from training. This result stays in the evaluation report. The app continues to use its existing object detector for walkway alerts. [Hazard evaluation](ml/hazard-evaluation.md)
+- **Falls.** The retrained model matched 5 of 6 staged falls and cut false alerts from 3 to 1 on the independent UR Fall sample. On the expanded GMDCSA24 test it detected 9 of 15 falls, down from 12, and reduced false alerts from 6 to 4. The new weights remain offline. The first trained model runs in the Video comparison and the live rule controls the speaker. [Training and evaluation](ml/README.md)
+- **Traffic cones.** On 186 held-out photos, the fine-tuned detector running in Chrome found 39 of 45 labelled cones and produced 4 false detections (90.7% precision and 86.7% recall). This measures cone recognition on photos. [Hazard evaluation](ml/hazard-evaluation.md)
 
 ### Rehearse the demo
 

@@ -24,9 +24,12 @@ button { cursor: pointer; }
   justify-content: space-between;
 }
 .header-content { min-height: 67px; }
-.brand { display: flex; align-items: center; gap: 11px; font-size: .94rem; font-weight: 720; }
+.brand { display: flex; align-items: center; gap: 11px; color: inherit; font-size: .94rem; font-weight: 720; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 8px; background: #111; }
 .brand-mark::before { content: ''; width: 11px; height: 11px; border: 1.5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px #111, 0 0 0 4px #a2a2a2; }
+.site-nav { display: flex; gap: 4px; align-items: center; }
+.site-nav a { padding: 7px 9px; border-radius: 6px; color: var(--muted); font-size: .8rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.site-nav a:hover, .site-nav a[aria-current='page'] { color: #141414; background: #f1f1f1; }
 .page-heading { gap: 20px; padding: 38px 0 24px; }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(2rem, 3.5vw, 3.15rem); font-weight: 740; line-height: 1; letter-spacing: -.06em; }

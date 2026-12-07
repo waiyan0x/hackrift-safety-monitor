@@ -32,3 +32,29 @@ node --test ml/fall-model.test.js
 ```
 
 `src/fall-model.js` exports `FALL_WINDOW_MS` and `predictFallWindow(samples, model)`. Pass samples in chronological order as `{ timestampMs, pose, aspectRatio }`, where `pose` contains one person's MediaPipe landmarks or `null`. The result is a score between 0 and 1, or `null` when the window lacks enough recent evidence.
+
+## V2 comparator
+
+V2 uses the same inference interface and retains the original model weights. We expanded GMDCSA24 extraction to 154 eligible clips and sampled 10,086 frames. Subjects 1–3 supplied all 119 training and validation clips (384 fall windows and 2,342 non-fall windows in the final fit). Each validation fold withheld an entire subject. We compared regularized logistic regression with variants that give more weight to difficult negative windows. The selected recipe used an alert threshold of 0.75. Selection prioritized fall recall with at most 20% false alerts on daily activities in validation. The selected policy detected 57 of 58 staged falls and falsely alerted on 10 of 61 daily activities across the three validation folds.
+
+On the **original 20 Subject 4 clips**, V1 detected 8 of 10 falls with 3 false alerts in 10 daily-activity clips. V2 detected 5 of 10 with 2 false alerts. The rule detected 1 of 10 with no false alerts. On the **expanded 35 Subject 4 clips**, V1 detected 12 of 15 falls with 6 false alerts in 20 daily-activity clips. V2 detected 9 of 15 with 4 false alerts. The rule detected 1 of 15 with no false alerts. Subject 4 supplied no training examples or threshold measurements. This is the same actor used to evaluate V1.
+
+The **external UR Fall sample** used 12 separately sourced clips. V1 and V2 each detected 5 of 6 annotated falls. V2 reduced the false alerts on six everyday-activity clips from three to one. The existing rule detected none of the six falls, with zero false alerts on the everyday clips. All evaluated clips had enough pose evidence to score. None of the UR Fall clips informed model fitting or threshold selection.
+
+The UR Fall Detection Dataset is by Bogdan Kwolek and Michał Kępski and was used for local noncommercial research evaluation. We took the RGB half of each original side-view preview and applied the source’s per-frame fall labels. The dataset is licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and its recordings stay outside the repository. [Source dataset](https://fenix.ur.edu.pl/~mkepski/ds/uf.html) · [Dataset paper](https://doi.org/10.1016/j.cmpb.2014.09.005)
+
+The external sample favours V2 on specificity at the same recall. The Subject 4 sample shows a cost in recall. These small staged tests do not establish field performance. The fit and comparisons do not change the live alert rule.
+
+After reproducing V1 above, keep its scratch landmarks and extract the expanded and external sets into a second scratch directory.
+
+```sh
+fall_v2_dir=$(mktemp -d)
+PYTHONDONTWRITEBYTECODE=1 "$fall_work_dir/.venv/bin/python" \
+  ml/extract-fall-poses.py "$fall_v2_dir" --per-class 100
+PYTHONDONTWRITEBYTECODE=1 "$fall_work_dir/.venv/bin/python" \
+  ml/extract-urfall-poses.py "$fall_v2_dir"
+node ml/train-fall-v2.js "$fall_v2_dir/poses.json" \
+  "$fall_work_dir/poses.json" "$fall_v2_dir/urfall-poses.json"
+```
+
+`fall-model-v2.json` contains the selected model. `fall-evaluation-v2.json` records the validation comparison, the live rule's source hash, and all three held-out comparisons with individual outcomes.

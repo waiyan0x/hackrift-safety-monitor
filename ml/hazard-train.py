@@ -42,7 +42,7 @@ def encode_targets(rows, *, flipped=False):
     return torch.from_numpy(output)
 
 
-def load_samples(cache):
+def load_samples(cache, size=SIZE, *, uint8=False):
     grouped = defaultdict(list)
     seen = set()
     rows = json.loads((cache / 'field-images.json').read_text())
@@ -54,13 +54,15 @@ def load_samples(cache):
             if digest in seen:
                 continue
             seen.add(digest)
-            pixels = np.array(rgb.resize((SIZE, SIZE), Image.Resampling.BILINEAR))
+            pixels = np.array(rgb.resize((size, size), Image.Resampling.BILINEAR))
         grouped[row['split']].append((pixels, row))
 
     data = {}
     for split, examples in grouped.items():
         pixels, labels = zip(*examples)
-        images = torch.from_numpy(np.stack(pixels)).permute(0, 3, 1, 2).float() / 255
+        images = torch.from_numpy(np.stack(pixels)).permute(0, 3, 1, 2)
+        if not uint8:
+            images = images.float() / 255
         data[split] = (images, labels)
     return data
 

@@ -1,4 +1,5 @@
 import './styles.css';
+import { detectTrafficCones, loadConeDetector } from './cone-vision.js';
 import { createSafetyMonitor } from './detection.js';
 import { initializeImageTest } from './image-inspection.js';
 import { buildAlertCsv } from './alert-evidence.js';
@@ -22,6 +23,8 @@ const speaker = new Audio();
 const dateFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
 
 const alertTypes = { hazard: 'Hazard', fall: 'Possible fall' };
+const CONE_SAMPLE_INTERVAL_MS = 250;
+const MAX_CONE_RESULT_AGE_MS = 500;
 
 const detection = createSafetyMonitor();
 let lastFrame = null;
@@ -36,7 +39,14 @@ initializeImageTest();
 function renderOverlay() {
   const width = video.hidden ? referenceImage.naturalWidth : video.videoWidth;
   const height = video.hidden ? referenceImage.naturalHeight : video.videoHeight;
-  drawOverlay(canvas, lastFrame, width || 1600, height || 900);
+  const observation = session?.cones;
+  const cones = observation && session.eventTime - observation.resultAt <= MAX_CONE_RESULT_AGE_MS
+    ? observation.objects
+    : [];
+  const frame = lastFrame && cones.length
+    ? { ...lastFrame, objects: [...cones, ...lastFrame.objects] }
+    : lastFrame;
+  drawOverlay(canvas, frame, width || 1600, height || 900);
 }
 
 function setStatus(phase, label, explanation = '') {
@@ -137,7 +147,7 @@ function explainInputError(error, kind) {
 async function startSession(kind, file) {
   if (sourceMode !== kind) return;
   stopSession();
-  const current = { kind, frame: 0, stream: null, url: null, comparison: null };
+  const current = { kind, frame: 0, stream: null, url: null, comparison: null, cones: createConeObservation() };
   session = current;
   if (kind === 'file') hasVideoComparison = false;
   renderSourceMode();
@@ -184,7 +194,9 @@ async function startSession(kind, file) {
   renderOverlay();
 
   try {
+    const conesReady = loadConeDetector().catch((error) => markConesUnavailable(current, error));
     const vision = await loadVision();
+    if (kind === 'file') await conesReady;
     if (session !== current) return;
     if (kind === 'file') await video.play();
     if (session !== current) return;
@@ -195,13 +207,51 @@ async function startSession(kind, file) {
       hasVideoComparison = true;
       renderSourceMode();
     }
-    setStatus('running', 'Analysing');
+    showAnalysing(current);
     analyzeFrames(current, vision);
   } catch (error) {
     if (session !== current) return;
     console.error(error);
     stopSession();
     setStatus('error', 'Analysis unavailable', 'The vision models did not start. Reload the app or restart the local server and try again.');
+  }
+}
+
+function createConeObservation() {
+  return { detector: createSafetyMonitor(), objects: [], sampledAt: -Infinity, resultAt: -Infinity, pending: false };
+}
+
+function showAnalysing(current) {
+  setStatus('running', 'Analysing', current.conesUnavailable ? 'Traffic cone detection is unavailable.' : '');
+}
+
+function markConesUnavailable(current, error) {
+  if (session !== current || current.conesUnavailable) return;
+  current.conesUnavailable = true;
+  current.cones.objects = [];
+  console.warn('Traffic cone detector unavailable', error);
+  if (current.ready && !video.paused) showAnalysing(current);
+}
+
+async function observeCones(current, eventTime) {
+  const observation = current.cones;
+  if (current.conesUnavailable || observation.pending || eventTime - observation.sampledAt < CONE_SAMPLE_INTERVAL_MS) return;
+  observation.sampledAt = eventTime;
+  observation.pending = true;
+
+  try {
+    const objects = await detectTrafficCones(video);
+    if (session !== current || current.completed || current.cones !== observation ||
+        current.eventTime - eventTime > MAX_CONE_RESULT_AGE_MS) return;
+    observation.objects = objects;
+    observation.resultAt = eventTime;
+    const alerts = observation.detector.update({ objects }, eventTime);
+    renderOverlay();
+    for (const alert of alerts) recordAlert(alert, current.kind, eventTime);
+  } catch (error) {
+    markConesUnavailable(current, error);
+  } finally {
+    observation.pending = false;
   }
 }
 
@@ -219,11 +269,13 @@ function analyzeFrames(current, vision) {
       try {
         lastFrame = vision.analyze(video, timestamp);
         const eventTime = current.kind === 'file' ? lastVideoTime * 1000 : timestamp;
+        current.eventTime = eventTime;
         const aspectRatio = video.videoWidth / video.videoHeight;
         const events = detection.update(lastFrame, eventTime, aspectRatio);
         if (current.comparison) compareVideoFalls(current, events, lastFrame.pose, eventTime, aspectRatio);
         renderOverlay();
         for (const event of events) recordAlert(event, current.kind, eventTime);
+        void observeCones(current, eventTime);
       } catch (error) {
         console.error(error);
         stopSession();
@@ -399,6 +451,11 @@ fileInput.addEventListener('change', () => {
 });
 video.addEventListener('seeking', () => {
   detection.reset();
+  if (session) {
+    session.cones = createConeObservation();
+    lastFrame = null;
+    renderOverlay();
+  }
   if (session?.comparison) startComparison(session);
 });
 video.addEventListener('pause', () => {
@@ -409,11 +466,12 @@ video.addEventListener('playing', () => {
   if (session.completed) {
     session.completed = false;
     detection.reset();
+    session.cones = createConeObservation();
     startComparison(session);
     renderSourceMode();
     analyzeFrames(session, session.vision);
   }
-  setStatus('running', 'Analysing');
+  showAnalysing(session);
 });
 video.addEventListener('error', () => {
   if (session?.kind !== 'file' || !video.error) return;

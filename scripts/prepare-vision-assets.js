@@ -17,6 +17,9 @@ const models = [
 const publicDir = new URL('../public/', import.meta.url);
 const modelDir = new URL('models/', publicDir);
 const wasmSource = new URL('../node_modules/@mediapipe/tasks-vision/wasm/', import.meta.url);
+const ortSource = new URL('../node_modules/onnxruntime-web/dist/', import.meta.url);
+const ortDir = new URL('ort/', publicDir);
+const ortFiles = ['ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm'];
 
 function sha256(data) {
   return createHash('sha256').update(data).digest('hex');
@@ -39,8 +42,9 @@ async function prepareModel(model) {
   await writeFile(path, bytes);
 }
 
-await mkdir(modelDir, { recursive: true });
+await Promise.all([modelDir, ortDir].map((directory) => mkdir(directory, { recursive: true })));
 await Promise.all([
   cp(wasmSource, new URL('wasm/', publicDir), { recursive: true }),
+  ...ortFiles.map((name) => cp(new URL(name, ortSource), new URL(name, ortDir))),
   ...models.map(prepareModel),
 ]);

@@ -1,3 +1,4 @@
+import { detectTrafficCones } from './cone-vision.js';
 import { inspectFrame } from './detection.js';
 import { drawPose } from './overlay.js';
 
@@ -110,9 +111,16 @@ export function initializeImageTest() {
 
     try {
       imageEngine ??= import('./vision.js').then(({ createVisionEngine }) => createVisionEngine('IMAGE'));
-      const engine = await imageEngine;
+      const [engine, cones] = await Promise.all([
+        imageEngine,
+        detectTrafficCones(image).catch((error) => {
+          console.warn('Traffic cone detector unavailable', error);
+          return null;
+        }),
+      ]);
       if (current !== request) return;
       const frame = engine.analyze(preview);
+      if (cones) frame.objects.push(...cones);
       drawPose(context, frame.pose);
       drawObjects(context, frame.objects);
       updateResult(frame);
@@ -125,7 +133,7 @@ export function initializeImageTest() {
       element('name').textContent = file.name;
       element('object-message').hidden = frame.objects.length > 0;
       results.hidden = false;
-      showStatus('Image analysis complete.');
+      showStatus(cones ? 'Image analysis complete.' : 'Image analysed. Traffic cone detection is unavailable.');
     } catch (error) {
       if (current !== request) return;
       closeEngine();

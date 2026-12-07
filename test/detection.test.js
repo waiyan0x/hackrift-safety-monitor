@@ -57,6 +57,14 @@ test('invalid geometry, weak detections, and unlisted classes do not trigger haz
   assert.deepEqual(objectFrames(monitor, [0, 300, 600, 900], [outsideFrame, emptyBox, weakDetection, unrelatedClass]), []);
 });
 
+test('cones use their calibrated cutoff in both photos and sustained hazards', () => {
+  const cone = { ...chair, label: 'traffic cone', score: 0.42 };
+  assert.equal(inspectFrame({ objects: [cone] }).obstruction, 'traffic cone');
+  assert.equal(inspectFrame({ objects: [{ ...cone, score: 0.39 }] }).obstruction, null);
+  const [alert] = objectFrames(createSafetyMonitor(), [0, 250, 500], [cone]);
+  assert.equal(alert.detail, 'Detected traffic cone in the frame.');
+});
+
 test('hazard monitor rearms after sustained clear frames', () => {
   const monitor = createSafetyMonitor();
   assert.deepEqual(objectFrames(monitor, [0, 250, 550]).map(({ type }) => type), ['hazard']);
