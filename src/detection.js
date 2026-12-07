@@ -1,5 +1,3 @@
-export const DEFAULT_ZONE = Object.freeze({ x: 0.2, y: 0.55, width: 0.6, height: 0.4 });
-
 const HAZARD_LABELS = new Set(['chair', 'suitcase', 'backpack', 'bicycle', 'car', 'truck', 'bus', 'motorcycle']);
 const MIN_OBJECT_CONFIDENCE = 0.55;
 const HAZARD_DWELL_MS = 500;
@@ -16,7 +14,7 @@ const FALL_COOLDOWN_MS = 2200;
 const MAX_OBSERVATION_GAP_MS = 750;
 const MAX_BRIEF_POSE_GAP_MS = 300;
 
-function findHazard(objects, zone, previous) {
+function findHazard(objects, previous) {
   let best = null;
   let closestMatch = null;
   let closestDistance = MAX_CONTACT_SHIFT;
@@ -25,10 +23,10 @@ function findHazard(objects, zone, previous) {
     if (!HAZARD_LABELS.has(box.label) || !Number.isFinite(box.score) || box.score < MIN_OBJECT_CONFIDENCE) continue;
     if (box.width <= 0 || box.height <= 0) continue;
 
-    // The bottom center approximates ground contact without treating the whole box as an obstacle.
+    // The bottom center helps match the same object across consecutive frames.
     const x = box.x + box.width / 2;
     const y = box.y + box.height;
-    if (!Number.isFinite(x) || !Number.isFinite(y) || x < zone.x || x > zone.x + zone.width || y < zone.y || y > zone.y + zone.height) continue;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1) continue;
 
     const contact = { label: box.label, score: box.score, x, y };
     if (best === null || box.score > best.score) best = contact;
@@ -76,8 +74,8 @@ function isUpright(pose) {
     pose.ankleY - pose.hipY >= pose.torsoRise * 0.9;
 }
 
-export function inspectFrame({ objects, pose }, zone = DEFAULT_ZONE, aspectRatio = 1) {
-  const candidate = findHazard(objects, zone, null);
+export function inspectFrame({ objects, pose }, aspectRatio = 1) {
+  const candidate = findHazard(objects, null);
   const geometry = measurePose(pose, aspectRatio);
   let posture = pose ? 'unclear' : 'unavailable';
   if (geometry && isUpright(geometry)) posture = 'upright';
@@ -96,7 +94,7 @@ function isDownFrom(pose, upright) {
     Math.abs(pose.ankleY - pose.hipY) <= Math.max(0.06, upright.torsoRise * 0.55);
 }
 
-export function createSafetyMonitor({ zone = DEFAULT_ZONE } = {}) {
+export function createSafetyMonitor() {
   let lastSampleAt = null;
   let hazardCandidate = null;
   let hazardClearSince = null;
@@ -123,7 +121,7 @@ export function createSafetyMonitor({ zone = DEFAULT_ZONE } = {}) {
   }
 
   function checkHazard(objects, time) {
-    const contact = findHazard(objects, zone, hazardCandidate);
+    const contact = findHazard(objects, hazardCandidate);
     if (!contact) {
       hazardCandidate = null;
       hazardClearSince ??= time;
@@ -137,7 +135,7 @@ export function createSafetyMonitor({ zone = DEFAULT_ZONE } = {}) {
 
     hazardLatched = true;
     lastHazardAlertAt = time;
-    return { type: 'hazard', title: 'Possible obstruction', detail: `Detected ${contact.label} in the detection area.` };
+    return { type: 'hazard', title: 'Possible obstruction', detail: `Detected ${contact.label} in the frame.` };
   }
 
   function checkFall(landmarks, time, aspectRatio) {

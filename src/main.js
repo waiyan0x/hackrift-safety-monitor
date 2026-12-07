@@ -1,5 +1,5 @@
 import './styles.css';
-import { createSafetyMonitor, DEFAULT_ZONE } from './detection.js';
+import { createSafetyMonitor } from './detection.js';
 import { initializeImageTest } from './image-inspection.js';
 import { buildAlertCsv } from './alert-evidence.js';
 import { createFallComparison } from './fall-comparison.js';
@@ -20,12 +20,10 @@ const alertList = element('alert-list');
 const speakerButton = element('speaker-button');
 const speaker = new Audio();
 const dateFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit', second: '2-digit' });
-const zoneInputs = Object.fromEntries(Object.keys(DEFAULT_ZONE).map((key) => [key, element(`zone-${key}`)]));
 
 const alertTypes = { hazard: 'Hazard', fall: 'Possible fall' };
 
-let zone = { ...DEFAULT_ZONE };
-let detection = createSafetyMonitor({ zone });
+const detection = createSafetyMonitor();
 let lastFrame = null;
 let visionPromise;
 let session = null;
@@ -33,31 +31,12 @@ let sourceMode = 'camera';
 let hasVideoComparison = false;
 let speakerEnabled = false;
 const alertRecords = [];
-const updateImageResult = initializeImageTest(() => zone);
+initializeImageTest();
 
 function renderOverlay() {
   const width = video.hidden ? referenceImage.naturalWidth : video.videoWidth;
   const height = video.hidden ? referenceImage.naturalHeight : video.videoHeight;
   drawOverlay(canvas, lastFrame, width || 1600, height || 900);
-}
-
-function renderZoneInputs() {
-  zoneInputs.x.max = Math.round((1 - zone.width) * 100);
-  zoneInputs.y.max = Math.round((1 - zone.height) * 100);
-  zoneInputs.width.max = Math.round((1 - zone.x) * 100);
-  zoneInputs.height.max = Math.round((1 - zone.y) * 100);
-
-  for (const [key, input] of Object.entries(zoneInputs)) {
-    input.value = Math.round(zone[key] * 100);
-    element(`zone-${key}-value`).value = `${input.value}%`;
-  }
-}
-
-function updateZone(nextZone) {
-  zone = nextZone;
-  detection = createSafetyMonitor({ zone });
-  renderZoneInputs();
-  updateImageResult();
 }
 
 function setStatus(phase, label, explanation = '') {
@@ -402,10 +381,6 @@ speakerButton.addEventListener('click', async () => {
   }
 });
 
-for (const [key, input] of Object.entries(zoneInputs)) {
-  input.addEventListener('input', () => updateZone({ ...zone, [key]: Number(input.value) / 100 }));
-}
-element('reset-zone').addEventListener('click', () => updateZone({ ...DEFAULT_ZONE }));
 element('export-alerts').addEventListener('click', downloadAlertEvidence);
 for (const button of sourceModeButtons) {
   button.addEventListener('click', () => changeSourceMode(button.dataset.sourceMode));
@@ -460,6 +435,5 @@ window.addEventListener('pagehide', () => {
   releaseVision();
 });
 
-renderZoneInputs();
 renderSourceMode();
 renderOverlay();

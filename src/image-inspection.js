@@ -52,7 +52,7 @@ function drawObjects(context, objects) {
   }
 }
 
-export function initializeImageTest(getZone) {
+export function initializeImageTest() {
   const element = (id) => document.getElementById(`image-test-${id}`);
   const fileInput = element('file');
   const drop = element('drop');
@@ -64,26 +64,23 @@ export function initializeImageTest(getZone) {
   const objectList = element('objects');
   let imageEngine;
   let request = 0;
-  let lastFrame = null;
 
   function showStatus(message) {
     status.textContent = message;
     status.hidden = !message;
   }
 
-  function updateResult() {
-    if (!lastFrame) return;
-    const result = inspectFrame(lastFrame, getZone(), preview.width / preview.height);
+  function updateResult(frame) {
+    const result = inspectFrame(frame, preview.width / preview.height);
     element('walkway').textContent = result.obstruction
       ? `Possible obstruction: ${result.obstruction}.`
-      : 'No recognised obstruction in the detection area.';
+      : 'No recognised obstruction.';
     element('posture').textContent = postureMessages[result.posture];
   }
 
   async function testImage(file) {
     if (!file) return;
     const current = ++request;
-    lastFrame = null;
     preview.hidden = true;
     prompt.hidden = false;
     results.hidden = true;
@@ -116,11 +113,9 @@ export function initializeImageTest(getZone) {
       const engine = await imageEngine;
       if (current !== request) return;
       const frame = engine.analyze(preview);
-      frame.objects = frame.objects.slice(0, 8);
-      lastFrame = frame;
       drawPose(context, frame.pose);
       drawObjects(context, frame.objects);
-      updateResult();
+      updateResult(frame);
 
       for (const { label, score } of frame.objects) {
         const item = document.createElement('li');
@@ -166,5 +161,4 @@ export function initializeImageTest(getZone) {
     request++;
     closeEngine();
   });
-  return updateResult;
 }

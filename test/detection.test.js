@@ -22,11 +22,10 @@ const down = poseFrom({ shoulders: [0.31, 0.83], hips: [0.47, 0.85], ankles: [0.
 const sitting = poseFrom({ shoulders: [0.44, 0.52], hips: [0.46, 0.71], ankles: [0.64, 0.86] });
 const bent = poseFrom({ shoulders: [0.38, 0.67], hips: [0.50, 0.53], ankles: [0.51, 0.86] });
 
-test('still image checks the same walkway zone and describes posture without a fall event', () => {
-  const frame = { objects: [chair], pose: down };
-  assert.deepEqual(inspectFrame(frame, undefined, 16 / 9), { obstruction: 'chair', posture: 'low' });
-  const outside = { x: 0, y: 0, width: 0.2, height: 0.2 };
-  assert.deepEqual(inspectFrame(frame, outside, 16 / 9), { obstruction: null, posture: 'low' });
+test('still image checks the entire frame and describes posture without a fall event', () => {
+  const topLeftChair = { ...chair, x: 0.02, y: 0.03 };
+  assert.deepEqual(inspectFrame({ objects: [topLeftChair], pose: down }, 16 / 9), { obstruction: 'chair', posture: 'low' });
+  assert.deepEqual(inspectFrame({ objects: [], pose: down }, 16 / 9), { obstruction: null, posture: 'low' });
 });
 
 function objectFrames(monitor, times, objects = [chair]) {
@@ -37,22 +36,25 @@ function poseFrames(monitor, times, pose) {
   return times.flatMap((time) => monitor.update({ objects: [], pose }, time, 16 / 9));
 }
 
-test('an allowlisted object with a sustained ground point in the zone emits one hazard', () => {
-  const monitor = createSafetyMonitor();
-  assert.deepEqual(objectFrames(monitor, [0, 250]), []);
-  const events = objectFrames(monitor, [550]);
-  assert.deepEqual(events.map(({ type }) => type), ['hazard']);
-  assert.match(events[0].detail, /chair/i);
-  assert.deepEqual(objectFrames(monitor, [800, 1300, 1800, 2300, 2800, 3300]), []);
+test('a sustained obstruction near either edge of the full frame emits one hazard', () => {
+  for (const position of [{ x: 0, y: 0 }, { x: 0.85, y: 0.79 }]) {
+    const monitor = createSafetyMonitor();
+    const objects = [{ ...chair, ...position }];
+    assert.deepEqual(objectFrames(monitor, [0, 250], objects), []);
+    const events = objectFrames(monitor, [550], objects);
+    assert.deepEqual(events.map(({ type }) => type), ['hazard']);
+    assert.match(events[0].detail, /chair/i);
+    assert.deepEqual(objectFrames(monitor, [800, 1300, 1800, 2300, 2800, 3300], objects), []);
+  }
 });
 
-test('box overlap alone, weak detections, and unlisted classes do not trigger hazards', () => {
-  const monitor = createSafetyMonitor({ zone: { x: 0.3, y: 0.55, width: 0.4, height: 0.32 } });
-  const partlyOverlapping = { ...chair, x: 0.15, width: 0.24 };
-  const groundBelowZone = { ...chair, height: 0.37 };
+test('invalid geometry, weak detections, and unlisted classes do not trigger hazards', () => {
+  const monitor = createSafetyMonitor();
+  const outsideFrame = { ...chair, x: 1.15 };
+  const emptyBox = { ...chair, height: 0 };
   const weakDetection = { ...chair, score: 0.25 };
   const unrelatedClass = { ...chair, label: 'cup' };
-  assert.deepEqual(objectFrames(monitor, [0, 300, 600, 900], [partlyOverlapping, groundBelowZone, weakDetection, unrelatedClass]), []);
+  assert.deepEqual(objectFrames(monitor, [0, 300, 600, 900], [outsideFrame, emptyBox, weakDetection, unrelatedClass]), []);
 });
 
 test('hazard monitor rearms after sustained clear frames', () => {
