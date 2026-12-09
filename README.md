@@ -19,7 +19,7 @@ Open the localhost address Vite prints. The first run downloads and verifies two
 
 - Select **Camera**, then **Start camera** to monitor live. Use **Enable & test** to enable and test fall announcements on the device’s speaker.
 - Select **Video**, then **Choose video** to test a recording. Possible obstructions and falls appear in the alert log with times from the clip.
-- Select **Photo**, then **Choose photo** or drop an image to check the walkway and visible posture. Fall detection requires video.
+- Select **Photo**, then **Choose photo** or drop an image to check the walkway and visible posture. Fall detection requires video. [Download test photos](samples/photos/)
 - Open **Model accuracy** to compare the detectors on held-out test sets.
 - After a camera or video alert, use **Download alert CSV** to save event details and clip times.
 
