@@ -6,7 +6,7 @@ The V1 classifier uses a two-second history of MediaPipe landmarks. Seven featur
 
 GMDCSA24 v2.1 was created by Ekram Alam, Abu Sufian, Paramartha Dutta, Marco Leo and Ismail A. Hameed. The dataset contains staged falls and activities of daily living. The source videos are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in the [Zenodo 2.1 release](https://zenodo.org/records/13354453). We read the videos and annotations from the [corresponding pinned GitHub commit](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/tree/5abac7693229900cf80f722e878fbb119211fc1c). The [dataset paper](https://doi.org/10.1016/j.dib.2024.110892) describes the recording conditions and annotations.
 
-The extractor samples up to ten clips per class per subject at evenly spaced indices in filename order. A fall needs a usable onset annotation, at least 250 ms before the onset, and at least 1.1 seconds in its annotated interval. All source video and derived per-frame landmark data are kept in the scratch directory. This repository contains the learned coefficients, clip paths, and aggregate evaluation outcomes.
+The extractor samples up to ten clips per class per subject at evenly spaced indices in filename order. A fall needs a usable onset annotation, at least 250 ms before the onset, and at least 1.1 seconds in its annotated interval. The extractor keeps source video and derived per-frame landmark data in the scratch directory. The repository includes three credited [video test fixtures](../samples/videos/), learned coefficients, clip paths, and aggregate evaluation outcomes.
 
 ## Held-out results
 

@@ -18,7 +18,7 @@ npm run dev
 Open the localhost address Vite prints. The first run downloads and verifies two MediaPipe models. The browser processes webcam footage and local files on the device.
 
 - Select **Camera**, then **Start camera** to monitor live. Use **Enable & test** to enable and test fall announcements on the device’s speaker.
-- Select **Video**, then **Choose video** to test a recording. Possible obstructions and falls appear in the alert log with times from the clip.
+- Select **Video**, then **Choose video** to test a recording. Possible obstructions and falls appear in the alert log with times from the clip. [Download test videos](samples/videos/)
 - Select **Photo**, then **Choose photo** or drop an image to check the walkway and visible posture. Fall detection requires video. [Download test photos](samples/photos/)
 - Open **Model accuracy** to compare the detectors on held-out test sets.
 - After a camera or video alert, use **Download alert CSV** to save event details and clip times.
@@ -37,7 +37,7 @@ The alert log is local to the current page. This version uses a fixed camera vie
 
 ### Rehearse the demo
 
-If the local demo recordings are available, open `recordings/demo/fall-detection-color.mp4` and `recordings/demo/daily-activity.mp4` in **Video**. In the Chrome demo check, the color clip produced a possible-fall alert and the daily-activity clip did not produce a fall alert. Use the alert log or CSV to check the clip time, then use **Photo** to look at an obstruction and **Enable & test** in **Camera** to check the local speaker. [Dataset attribution](ml/README.md#data-and-attribution)
+Open the [staged fall](samples/videos/fall-detection-color.mp4) and [daily activity](samples/videos/daily-activity.mp4) clips in **Video**. In the Chrome demo check, the color clip produced a possible-fall alert and the daily-activity clip did not produce a fall alert. Use the alert log or CSV to check the clip time, then use **Photo** to look at an obstruction and **Enable & test** in **Camera** to check the local speaker. [Dataset attribution](ml/README.md#data-and-attribution)
 
 ## Verify
 
